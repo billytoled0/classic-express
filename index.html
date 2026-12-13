@@ -12,15 +12,38 @@
   <meta property="og:site_name" content="CLASSIC" />
   <meta property="og:title" content="CLASSIC — Radio online" />
   <meta property="og:description" content="Los clásicos de siempre. Escúchanos en vivo." />
-  <meta property="og:url" content="https://classicforever.com/" />
-  <meta property="og:image" content="https://classicforever.com/assets/og.png" />
+  <meta property="og:url" content="https://classicforever.pe/" />
+  <meta property="og:image" content="https://classicforever.pe/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="canonical" href="https://classicforever.com/" />
+  <link rel="canonical" href="https://classicforever.pe/" />
   <link rel="icon" href="assets/img/icon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="assets/logos/icono-cuadrado-negro-rojo.png" />
+  <link rel="apple-touch-icon" href="assets/img/app-192.png" />
+  <!-- Instalable como app en el celular (Android: "Instalar app"; iPhone: Compartir → "Agregar a inicio") -->
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Datos para Google: que la reconozca como estación de radio. URLs absolutas. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RadioStation",
+    "name": "CLASSIC",
+    "alternateName": "Classic Forever",
+    "slogan": "Los clásicos de siempre... siempre contigo.",
+    "description": "Radio online de rock clásico. Los clásicos de los 60 a los 90 en vivo las 24 horas.",
+    "url": "https://classicforever.pe/",
+    "logo": "https://classicforever.pe/assets/img/app-512.png",
+    "image": "https://classicforever.pe/assets/og.png",
+    "areaServed": { "@type": "Country", "name": "Perú" },
+    "genre": "Rock clásico",
+    "potentialAction": {
+      "@type": "ListenAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://classicforever.pe/", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] }
+    }
+  }
+  </script>
 
   <!-- Stack Sans: geométrica, una sola familia en dos cortes (titulares livianos y grandes, texto sobrio) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,6 +68,7 @@
   <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="4.5" width="4" height="15"/><rect x="14" y="4.5" width="4" height="15"/></g></symbol>
   <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 9.2v5.6h3.8l5.2 4.2V5L7.3 9.2z"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M16 8.8a4.6 4.6 0 0 1 0 6.4M18.7 6.2a8.3 8.3 0 0 1 0 11.6"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 9.2v5.6h3.8l5.2 4.2V5L7.3 9.2z"/><path fill="none" stroke="currentColor" stroke-width="1.75" d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 11.5V20h14v-8.5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="4" d="M8 40L40 8M16 8h24v24"/></symbol>
   <!-- Vinilo dibujado: surcos y etiqueta roja; el ícono de la marca va encima (ver .vinyl) -->
   <symbol id="vinyl" viewBox="0 0 200 200">
@@ -373,7 +397,7 @@
       </div>
 
       <div class="pb-meta">
-        <p class="live-badge"><span class="live-dot" :class="{ on: p.playing }"></span>En vivo</p>
+        <p class="live-badge" :class="{ 'has-count': p.listeners > 0 }"><span class="live-dot" :class="{ on: p.playing }"></span><span class="live-word">En vivo</span><span class="live-count" v-if="p.listeners > 0"><span class="lc-long">· {{ listenersText }}</span><span class="lc-short">{{ p.listeners }} escuchando</span></span></p>
         <p class="pb-title" v-if="p.metaReady">{{ p.title }}<span class="pb-artist" v-if="p.artist"> · {{ p.artist }}</span></p>
         <span class="skel" v-else style="width: 60%"></span>
       </div>
@@ -381,6 +405,10 @@
       <div class="eq eq-bar" :class="eqClass" aria-hidden="true">
         <span v-for="(b, i) in bars16" :key="i" :style="b"></span>
       </div>
+
+      <button class="pb-share" @click="share()" aria-label="Compartir lo que suena">
+        <svg><use href="#i-share" /></svg>
+      </button>
 
       <!-- Escritorio: parlante = silenciar + slider al lado.
            Celular: parlante abre un panel con silenciar + slider (en iPhone solo silencia: ver player.js). -->
@@ -399,7 +427,7 @@
         </div>
       </div>
     </div>
-    <p class="pb-status" role="status" aria-live="polite">{{ p.status }}</p>
+    <p class="pb-status" role="status" aria-live="polite">{{ p.status || shareMsg }}</p>
   </section>
 </div>
 

@@ -85,6 +85,27 @@ const postDate = (iso) => new Intl.DateTimeFormat('es-PE', {
   dateStyle: 'long', timeZone: /^\d{4}-\d{2}-\d{2}$/.test(iso) ? 'UTC' : cfg.timezone,
 }).format(new Date(iso));
 
+// ── Compartir lo que suena ──
+// Celular: menú nativo de compartir. Escritorio sin él: se copia al portapapeles;
+// si tampoco se puede, se abre WhatsApp con el texto listo.
+const shareMsg = ref('');
+const listenersText = computed(() => listenersLabel(p.listeners));
+async function share() {
+  const url = document.querySelector('link[rel="canonical"]').href;
+  const text = shareText(cfg.name, p.title, p.artist);
+  const say = (m) => { shareMsg.value = m; setTimeout(() => { shareMsg.value = ''; }, 3000); };
+  if (navigator.share) {
+    try { await navigator.share({ title: cfg.name, text, url }); } catch {} // cancelar no es error
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    say('Enlace copiado. Pégalo donde quieras compartirlo.');
+  } catch {
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}`, '_blank', 'noopener');
+  }
+}
+
 const shared = { cfg, p, player, hosts, DECADES, STRIP, liveDecade, form, sendForm, waLink };
 
 // ── Entradas al hacer scroll: una vez por elemento, nunca se repiten ──
@@ -199,6 +220,7 @@ createApp({
       NAV, DAYS, DAY_LABELS, route, headerTone, focusMain,
       now, day, dayShows, hasShows, tzLabel, clock, onAir,
       volPanel, volOpen,
+      share, shareMsg, listenersText,
       blog, postDate,
       eqClass, bars24: makeBars(24), bars16: makeBars(16),
       year: new Date().getFullYear(),

@@ -1,7 +1,7 @@
 // Ejecutar: node tests/lib.test.mjs
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, safeUrl, normalizePosts, nowIn, showsFor, onAir } = createRequire(import.meta.url)('../js/lib.js');
+const { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, nowIn, showsFor, onAir } = createRequire(import.meta.url)('../js/lib.js');
 
 // Metadata
 assert.equal(cleanTitle('﻿ Men At Work - Overkill (1983) '), 'Men At Work - Overkill (1983)');
@@ -67,5 +67,13 @@ assert.equal(onAir(shows[0], now), true);
 assert.equal(onAir(shows[1], now), false);
 assert.equal(onAir(shows[0], { day: 'mie', min: 720 }), false); // fin exclusivo
 assert.equal(onAir(shows[2], { day: 'mie', min: 1439 }), true);
+
+// Oyentes y compartir
+assert.equal(listenersLabel(null), '');
+assert.equal(listenersLabel(0), '');
+assert.equal(listenersLabel(1), '1 persona escuchando');
+assert.equal(listenersLabel(7), '7 personas escuchando');
+assert.equal(shareText('CLASSIC', 'Overkill', 'Men At Work'), 'Estoy escuchando "Overkill" de Men At Work en CLASSIC.');
+assert.equal(shareText('CLASSIC', 'CLASSIC', 'Los clásicos de siempre.'), 'Escucha CLASSIC, rock clásico en vivo las 24 horas.');
 
 console.log('ok');

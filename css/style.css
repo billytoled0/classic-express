@@ -374,8 +374,8 @@ p { text-wrap: pretty; }
 }
 .pb-inner {
   display: grid; align-items: center; gap: 12px;
-  grid-template-columns: 44px minmax(0, 1fr) auto 52px;
-  grid-template-areas: 'disc meta vol play';
+  grid-template-columns: 44px minmax(0, 1fr) auto auto 52px;
+  grid-template-areas: 'disc meta share vol play';
   height: var(--bar-h); padding-inline: var(--m); max-width: 1440px; margin-inline: auto;
 }
 .pb-play {
@@ -394,14 +394,24 @@ p { text-wrap: pretty; }
 .pb-disc { grid-area: disc; width: 44px; }
 .pb-meta { grid-area: meta; display: grid; gap: 2px; min-width: 0; }
 .live-badge { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step-small); font-weight: 500; }
+.live-badge { white-space: nowrap; }
+.live-count { font-weight: 400; opacity: 0.8; }
+.lc-short { display: none; }
+/* Celular: el punto rojo ya dice "en vivo"; el espacio queda para el número */
+@media (max-width: 767px) {
+  .has-count .live-word, .lc-long { display: none; }
+  .lc-short { display: inline; }
+}
 .pb-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pb-artist { font-weight: 400; opacity: 0.8; }
 .eq-bar { display: none; grid-area: eq; height: 34px; width: 150px; }
 
 .pb-vol { grid-area: vol; position: relative; display: flex; align-items: center; }
 .pb-vol-panel { display: flex; align-items: center; gap: 10px; }
-.pb-mute { display: grid; place-items: center; width: 44px; height: 44px; opacity: 0.85; transition: opacity 0.2s; }
-.pb-mute:hover, .pb-vol.open > .pb-mute { opacity: 1; }
+.pb-share { grid-area: share; }
+.pb-mute, .pb-share { display: grid; place-items: center; width: 44px; height: 44px; opacity: 0.85; transition: opacity 0.2s; }
+.pb-mute:hover, .pb-share:hover, .pb-vol.open > .pb-mute { opacity: 1; }
+.pb-share svg { width: 22px; height: 22px; }
 /* Slider de volumen con la marca: pista fina, tramo lleno en rojo, control cuadrado.
    --vol (0–100) lo pone el HTML; Firefox pinta el tramo lleno con ::-moz-range-progress. */
 .pb-vol input {
@@ -440,7 +450,7 @@ p { text-wrap: pretty; }
   .pb-vol input { width: 170px; height: 28px; }
 }
 @media (min-width: 768px) {
-  .pb-inner { grid-template-columns: 52px 44px minmax(0, 1fr) auto auto; grid-template-areas: 'play disc meta eq vol'; gap: 16px; }
+  .pb-inner { grid-template-columns: 52px 44px minmax(0, 1fr) auto auto auto; grid-template-areas: 'play disc meta eq share vol'; gap: 16px; }
   .eq-bar { display: flex; }
 }
 .pb-status:empty { display: none; }

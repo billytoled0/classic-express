@@ -33,6 +33,19 @@ function decadeOf(year) {
   return year >= 1960 && year < 2000 ? String(Math.floor(year / 10) % 10 * 10) : null;
 }
 
+// Oyentes en vivo para la barra: "1 persona escuchando", "12 personas escuchando".
+// Se muestra siempre que haya alguien; con 0 o sin dato no se muestra nada.
+function listenersLabel(n) {
+  if (!Number.isFinite(n) || n < 1) return '';
+  return n === 1 ? '1 persona escuchando' : `${n} personas escuchando`;
+}
+
+// Texto para compartir lo que suena (sin metadata, se invita a la emisora).
+function shareText(name, title, artist) {
+  if (!title || title === name) return `Escucha ${name}, rock clásico en vivo las 24 horas.`;
+  return `Estoy escuchando "${title}"${artist ? ` de ${artist}` : ''} en ${name}.`;
+}
+
 // ── Blog ───────────────────────────────────────────────────────────
 
 // Solo enlaces http(s), relativos al protocolo o rutas del sitio: el backend es
@@ -86,4 +99,4 @@ const showsFor = (shows, day) =>
 const onAir = (show, now) =>
   show.dias.includes(now.day) && toMin(show.inicio) <= now.min && now.min < toMin(show.fin);
 
-if (typeof module === 'object') module.exports = { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, safeUrl, normalizePosts, DAYS, DAY_LABELS, toMin, nowIn, showsFor, onAir };
+if (typeof module === 'object') module.exports = { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, DAYS, DAY_LABELS, toMin, nowIn, showsFor, onAir };

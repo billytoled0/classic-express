@@ -73,7 +73,7 @@ En `config.js`:
 La página `#/blog` pide los artículos a tu backend la primera vez que alguien entra. Configúralo en `config.js`:
 
 ```js
-blogUrl: 'https://api.classicforever.com/posts',   // null = muestra "Pronto"
+blogUrl: 'https://api.classicforever.pe/posts',   // null = muestra "Pronto"
 ```
 
 El backend responde JSON, como una lista o como `{ "posts": [...] }`:
@@ -83,15 +83,15 @@ El backend responde JSON, como una lista o como `{ "posts": [...] }`:
   { "titulo": "Por qué 1971 fue el mejor año del rock",
     "fecha": "2026-10-10",
     "resumen": "Una línea o dos.",
-    "imagen": "https://api.classicforever.com/img/1971.jpg",
-    "url": "https://classicforever.com/blog/1971" }
+    "imagen": "https://api.classicforever.pe/img/1971.jpg",
+    "url": "https://classicforever.pe/blog/1971" }
 ] }
 ```
 
 - **Campos:** `titulo` y `url` son obligatorios; sin ellos el artículo no se muestra. `fecha` (ISO), `resumen` e `imagen` son opcionales. Se ordenan del más nuevo al más viejo.
 - **Enlaces:** solo se aceptan `https://`, `http://` o rutas que empiecen con `/`. Cualquier otra cosa (`javascript:`, `data:`) se descarta (`normalizePosts` en `js/lib.js`, con tests).
 - **Artículo completo:** cada artículo enlaza a su `url`, así que la página del artículo la sirve el backend. Si prefieres mostrarlo dentro del sitio, se puede agregar `#/blog/<slug>` más adelante.
-- **CORS:** si el backend está en otro dominio, tiene que responder con `Access-Control-Allow-Origin` (por ejemplo `https://classicforever.com`).
+- **CORS:** si el backend está en otro dominio, tiene que responder con `Access-Control-Allow-Origin` (por ejemplo `https://classicforever.pe`).
 - **Ruta:** como el sitio es estático, la ruta es `#/blog`. Si más adelante quieres `/blog` "de verdad" servido por el backend, cambia el enlace del menú en `js/app.js` (`NAV`).
 
 ## Programación
@@ -134,7 +134,14 @@ Van en `data/programacion.js` → `conductores` (nombre y `descripcion`; las act
 
 ## SEO / compartir en WhatsApp
 
-El título, la descripción y las etiquetas Open Graph están escritas en el `<head>` de `index.html`, porque WhatsApp y Google no ejecutan JavaScript. Usan el dominio `https://classicforever.com/` (también en `canonical`). Si el dominio cambia, actualiza esas tres URLs: tienen que ser absolutas.
+El título, la descripción y las etiquetas Open Graph están escritas en el `<head>` de `index.html`, porque WhatsApp y Google no ejecutan JavaScript. Usan el dominio `https://classicforever.pe/` (también en `canonical`). Si el dominio cambia, actualiza esas URLs y también las del bloque `application/ld+json`: tienen que ser absolutas.
+
+- **Datos para Google:** el bloque `application/ld+json` del `<head>` describe a CLASSIC como `RadioStation` (schema.org). Compruébalo en <https://search.google.com/test/rich-results> o <https://validator.schema.org>.
+- **Botón compartir** (barra del reproductor): en celular abre el menú de compartir del sistema con "Estoy escuchando … en CLASSIC" y el enlace. En computadoras sin ese menú copia el texto; si no puede, abre WhatsApp.
+
+## App en el celular
+
+`manifest.webmanifest` y los íconos `assets/img/app-192.png` / `app-512.png` permiten instalar el sitio: en Android aparece "Instalar app" en el menú del navegador; en iPhone, Compartir → "Agregar a inicio". Los íconos salen del logo de 202 px ampliado; con un PNG de 1024 px o un SVG del logo quedan nítidos.
 
 ## Desplegar
 
@@ -153,4 +160,5 @@ Se puede subir a cualquier hosting estático; no hay nada que compilar.
 - Media Session: controles, título y carátula en la pantalla de bloqueo.
 - Barra espaciadora: pausa o reanuda (no actúa si el foco está en un campo, botón o enlace).
 - El volumen se guarda en `localStorage`. En celular, el parlante abre un panel con el control deslizante. En iPhone solo hay silenciar, porque iOS no deja que una web cambie el volumen (se detecta solo).
+- Oyentes: la barra muestra "N personas escuchando", con el número que da Icecast (`listeners` en `status-json.xsl`) en cada consulta. Cuenta todas las conexiones al mount, incluida la tuya; con 0 no muestra nada.
 - En celulares el ecualizador es simulado: en iOS, el audio que pasa por Web Audio se corta al bloquear la pantalla.

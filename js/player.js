@@ -37,6 +37,7 @@ function createPlayer(cfg) {
     artist: '',
     artwork: null,
     year: null,           // año de la canción si viene en el título
+    listeners: null,      // oyentes en vivo según Icecast (null = desconocido)
     metaReady: false,     // false → la UI muestra skeleton
     realViz,
     canSetVolume,
@@ -195,7 +196,10 @@ function createPlayer(cfg) {
     try {
       const res = await fetch(cfg.statusUrl, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
       if (!res.ok) throw new Error(res.status);
-      const raw = cleanTitle(pickSource(await res.json(), mountPath)?.title);
+      const source = pickSource(await res.json(), mountPath);
+      // Oyentes conectados ahora mismo al mount (Icecast los cuenta; incluye a quien mira).
+      state.listeners = Number.isFinite(source?.listeners) ? source.listeners : null;
+      const raw = cleanTitle(source?.title);
       if (raw === lastRaw) return;
       lastRaw = raw;
       state.year = yearOf(raw);
