@@ -94,36 +94,42 @@ p { text-wrap: pretty; }
   .nav { gap: 14px; font-size: 1rem; }
 }
 
-/* ── Hero: dos campos y un titular cortado por la costura ── */
+/* ── Hero: dos campos y la funda del disco que suena sobre la costura ──
+   Tres filas 1fr · auto · 1fr: la funda queda exactamente en la mitad, que es
+   donde cambia el fondo de blanco a rojo. */
 .hero {
-  --seam: 50%;
+  --sleeve: min(34svh, 380px);
   position: relative; overflow: hidden;
-  height: max(600px, calc(100svh - var(--hdr) - var(--bar-h)));
+  min-height: max(600px, calc(100svh - var(--hdr) - var(--bar-h)));
+  display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center;
+  padding: 28px var(--m);
+  background: var(--paper);
 }
-.hero-paper, .hero-red { position: absolute; left: 0; right: 0; }
-.hero-paper { top: 0; height: var(--seam); background: var(--paper); }
-.hero-red { top: var(--seam); bottom: 0; background: var(--red); }
+.hero::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; bottom: 0; background: var(--red); }
+.hero > * { position: relative; }
+.hero-top { align-self: end; display: grid; justify-items: center; gap: 10px; padding-bottom: 28px; text-align: center; }
+.wl { margin: 0; color: var(--red); font-size: clamp(3rem, 7vw, 6.5rem); line-height: 0.95; }
+.hero-sub { max-width: 60ch; font-weight: 500; }
+@media (min-width: 768px) {
+  .wl { display: flex; gap: 0.25em; } /* en pantalla ancha, una sola línea: deja lugar a la funda */
+}
 
-/* Dos copias del titular en el mismo lugar: la roja se ve arriba de la costura,
-   la negra abajo. La costura cae en la mitad de la segunda línea (75% del alto). */
-.wl {
-  position: absolute; left: 50%; top: var(--seam); z-index: 2;
-  width: min(92vw, 13ch); transform: translate(-50%, -75%);
-  margin: 0; text-align: center;
-  font-size: var(--step-display); line-height: 1;
+/* Funda (portada) y disco que asoma por la derecha. Mientras suena, el disco sale
+   más y gira. La portada va en blanco y negro como las fotos de archivo. */
+.record { position: relative; width: calc(var(--sleeve) * 1.42); height: var(--sleeve); }
+.sleeve {
+  position: absolute; left: 0; top: 0; z-index: 1; width: var(--sleeve); height: var(--sleeve);
+  display: grid; place-items: center; background: var(--ink); overflow: hidden;
 }
-.wl-ink { display: block; color: var(--ink); clip-path: inset(75% 0 0 0); }
-.wl-accent { position: absolute; inset: 0; color: var(--red); clip-path: inset(0 0 25% 0); }
+.sleeve img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.sleeve img.sleeve-logo { width: 46%; height: auto; filter: none; }
+.record-disc {
+  position: absolute; top: 3%; left: calc(var(--sleeve) * 0.18); width: calc(var(--sleeve) * 0.94);
+  transition: transform 0.9s var(--ease-out);
+}
+.spinning .record-disc { transform: translateX(calc(var(--sleeve) * 0.24)); }
 
-.hero-sub {
-  position: absolute; z-index: 2; left: 0; right: 0; margin-inline: auto;
-  top: calc(var(--seam) + var(--step-display) * 0.5 + 28px);
-  width: min(100% - 2 * var(--m), 46ch); text-align: center; font-weight: 500;
-}
-.hero-live {
-  position: absolute; z-index: 2; left: var(--m); bottom: 28px; right: var(--m);
-  display: flex; align-items: flex-end; gap: 20px;
-}
+.hero-live { align-self: start; display: flex; align-items: center; gap: 20px; padding-top: 28px; max-width: 100%; }
 .play-big {
   position: relative; flex: none;
   display: grid; place-items: center; width: 88px; height: 88px;
@@ -137,21 +143,19 @@ p { text-wrap: pretty; }
 .np-title { font: 400 var(--step-lead)/1.15 var(--f-text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .np-artist { font-weight: 500; }
 .np .skel { height: 1.2em; }
-.np-status { display: flex; align-items: flex-end; gap: 14px; margin-top: 10px; font-size: var(--step-small); font-weight: 500; }
-.eq-hero { height: 24px; width: min(200px, 40vw); }
+.np-status { display: flex; align-items: flex-end; gap: 12px; margin-top: 8px; font-size: var(--step-small); font-weight: 500; }
+.eq-hero { height: 20px; width: 90px; }
+.eq-hero:not(.is-on) { display: none; } /* en pausa no ocupa lugar: el texto queda pegado */
 .hero .eq-hero > span { background: var(--ink); }
 
-.hero-vinyl { position: absolute; z-index: 1; right: -5vw; bottom: -8vw; width: min(36vw, 560px); }
-@media (max-width: 1279px) { .hero-sub { width: min(100% - 2 * var(--m), 34ch); } }
-
 @media (max-width: 767px) {
-  .hero { --seam: 44%; }
-  .wl { font-size: 15.5vw; width: calc(100vw - 2 * var(--m)); }
-  .hero-sub { left: var(--m); margin: 0; text-align: left; width: auto; right: var(--m); top: calc(var(--seam) + 15.5vw * 0.5 + 18px); }
-  .hero-live { bottom: 20px; gap: 14px; }
-  .play-big { width: 64px; height: 64px; }
-  .play-big svg { width: 28px; height: 28px; }
-  .hero-vinyl { display: none; }
+  .hero { --sleeve: min(56vw, 30svh); padding-block: 20px; }
+  .wl { font-size: 15vw; }
+  .hero-top { gap: 8px; padding-bottom: 20px; }
+  .hero-live { gap: 14px; padding-top: 20px; }
+  .play-big { width: 72px; height: 72px; }
+  .play-big svg { width: 30px; height: 30px; }
+  .np-count { display: none; } /* la barra de abajo ya muestra los oyentes */
 }
 
 /* ── Vinilo dibujado (gira a 33⅓ rpm mientras suena) ──── */
@@ -470,7 +474,7 @@ p { text-wrap: pretty; }
   /* Firma: cada línea del titular sube desde detrás de su base */
   .js .wl [data-line] { transform: translateY(105%); animation: line-up 900ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
   .js .hero-sub { opacity: 0; animation: fade-up 700ms var(--ease-out) 750ms forwards; }
-  .js .hero-live, .js .hero-vinyl { opacity: 0; animation: fade-up 700ms var(--ease-out) 850ms forwards; }
+  .js .hero-live, .js .record { opacity: 0; animation: fade-up 700ms var(--ease-out) 850ms forwards; }
   .js .prints-title [data-line] { transform: translateY(105%); }
   .js .prints-title.is-in [data-line] { animation: line-up 900ms var(--ease-out) forwards; animation-delay: calc(var(--i) * 110ms); }
   /* Entradas por sección: suben 24px, una vez, escalonadas */

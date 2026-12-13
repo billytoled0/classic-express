@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-10-14T21:11:50.319Z",
+ "at": "2026-12-13T18:32:06.227Z",
  "allow": [
   "covered-text"
  ],
@@ -11,7 +11,7 @@
    "load": "load",
    "screens": 7,
    "filled": [
-    0.46,
+    0.26,
     0.96,
     0.64,
     0.91,
@@ -20,8 +20,8 @@
     0.87
    ],
    "motion": {
-    "elements": 33,
-    "css": 15,
+    "elements": 31,
+    "css": 13,
     "transitions": 18,
     "scripted": 0,
     "videos": 1,
@@ -36,10 +36,10 @@
      "height": 5811,
      "screens": 6.5,
      "words": 369,
-     "img": 26,
+     "img": 27,
      "video": 1,
      "canvas": 0,
-     "svg": 7,
+     "svg": 8,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
@@ -49,7 +49,7 @@
      "videoCount": 1,
      "uiPictures": 0,
      "pictureSamples": [
-      "icon.webp",
+      "600x600bb.jpg",
       "festival-rock-1970.webp",
       "flying-v-hendrix.webp",
       "rockola-wurlitzer-1100.webp",
@@ -64,59 +64,59 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
-     "chars": 33,
-     "lines": 2,
-     "size": 129.6,
-     "vw": 9,
+     "text": "Clásicos en vivo",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 100.8,
+     "vw": 7,
      "font": "Stack Sans Headline",
      "weight": 300,
      "tracking": -0.022,
-     "leading": 1,
+     "leading": 0.95,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "center",
      "position": "center",
-     "widthRatio": 0.77,
-     "top": 254,
+     "widthRatio": 0.5,
+     "top": 133,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
-     "lines": 2,
-     "size": 129.6,
+     "text": "Clásicos en vivo",
+     "words": 3,
+     "lines": 1,
+     "size": 100.8,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo Clásicos en vivo",
-      "words": 6,
-      "chars": 33,
-      "lines": 2,
-      "size": 129.6,
-      "vw": 9,
+      "text": "Clásicos en vivo",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 100.8,
+      "vw": 7,
       "font": "Stack Sans Headline",
       "weight": 300,
       "tracking": -0.022,
-      "leading": 1,
+      "leading": 0.95,
       "upper": false,
       "italic": false,
       "mono": false,
       "align": "center",
       "position": "center",
-      "widthRatio": 0.77,
-      "top": 254,
+      "widthRatio": 0.5,
+      "top": 133,
       "tag": "h1",
       "kind": "heading"
      },
      {
-      "text": "Michael Phun Cielos",
-      "words": 3,
-      "chars": 19,
+      "text": "Free Bird",
+      "words": 2,
+      "chars": 9,
       "lines": 1,
       "size": 36,
       "vw": 2.5,
@@ -128,9 +128,9 @@
       "italic": false,
       "mono": false,
       "align": "left",
-      "position": "left",
-      "widthRatio": 0.27,
-      "top": 684,
+      "position": "center",
+      "widthRatio": 0.19,
+      "top": 629,
       "tag": "p",
       "kind": "statement"
      },
@@ -366,7 +366,7 @@
       "kind": "statement"
      },
      {
-      "text": "16:11",
+      "text": "13:32",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -436,9 +436,10 @@
       19,
       36,
       64,
+      101,
       130
      ],
-     "sizeCount": 5,
+     "sizeCount": 6,
      "notLoaded": [],
      "body": {
       "font": "Stack Sans Text",
@@ -446,14 +447,14 @@
       "leading": 1.5,
       "weight": 500,
       "tracking": 0,
-      "contrast": null
+      "contrast": 19.6
      },
      "measureChars": 202,
      "max": {
       "size": 129.6,
       "vw": 9,
       "font": "Stack Sans Headline",
-      "text": "Clásicos"
+      "text": "Los 60"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -462,8 +463,8 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.05,
-     "centerShare": 0.06,
+     "upperShare": 0.03,
+     "centerShare": 0.05,
      "smallText": 0
     },
     "eyebrows": [],
@@ -487,43 +488,43 @@
        }
       },
       {
-       "color": "#ff0101",
-       "top": 448,
+       "color": "#0b0a0b",
+       "top": 824,
+       "hsl": {
+        "h": 300,
+        "s": 0.05,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#fe0100",
+       "top": 2372,
        "hsl": {
         "h": 0,
         "s": 1,
         "l": 0.5
-       }
-      },
-      {
-       "color": "#0a0a0a",
-       "top": 824,
-       "hsl": {
-        "h": 0,
-        "s": 0,
-        "l": 0.04
        }
       }
      ],
      "textColors": [
       {
        "color": "#fffefe",
-       "share": 0.71
+       "share": 0.72
       },
       {
-       "color": "#0a0a0a",
+       "color": "#0b0a0b",
        "share": 0.28
       },
       {
-       "color": "#ff0101",
+       "color": "#fe0100",
        "share": 0.01
       }
      ],
      "button": {
-      "bg": "#0a0a0a",
+      "bg": "#0b0a0b",
       "hsl": {
-       "h": 0,
-       "s": 0,
+       "h": 300,
+       "s": 0.05,
        "l": 0.04
       },
       "fg": "#fffefe"
@@ -558,18 +559,13 @@
      "blurred": 0,
      "roundedBoxes": 0,
      "boxRadius": 0,
-     "squareMedia": 13,
-     "roundedMedia": 1,
-     "mediaRadius": 50,
+     "squareMedia": 14,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
      "textShadow": 0,
      "cardRows": []
     },
-    "heroMedia": [
-     {
-      "type": "svg",
-      "ratio": 0.15
-     }
-    ],
+    "heroMedia": [],
     "nav": {
      "links": 6,
      "fixed": false,
@@ -590,17 +586,17 @@
    "load": "load",
    "screens": 7,
    "filled": [
-    0.51,
-    0.96,
-    0.72,
+    0.42,
+    0.97,
+    0.73,
     0.98,
-    0.99,
-    0.9,
-    0.99
+    1,
+    0.91,
+    1
    ],
    "motion": {
-    "elements": 32,
-    "css": 15,
+    "elements": 30,
+    "css": 13,
     "transitions": 17,
     "scripted": 0,
     "videos": 1,
@@ -615,27 +611,27 @@
      "height": 6681,
      "screens": 6.5,
      "words": 369,
-     "img": 26,
+     "img": 27,
      "video": 1,
      "canvas": 0,
-     "svg": 7,
+     "svg": 8,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
      "uiAbuse": false,
-     "realPictures": 17,
+     "realPictures": 18,
      "videoCount": 1,
      "uiPictures": 0,
      "pictureSamples": [
+      "600x600bb.jpg",
       "festival-rock-1970.webp",
       "flying-v-hendrix.webp",
       "concierto-rock-1970.webp",
       "festival-rock-1970.webp",
       "marshall-plexi-1968.webp",
       "disqueria-1963.webp",
-      "bateria-slingerland.webp",
-      "tocadiscos-philips.webp"
+      "bateria-slingerland.webp"
      ],
      "blendText": 0,
      "sideScrollers": 0,
@@ -643,59 +639,59 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
-     "chars": 33,
-     "lines": 2,
-     "size": 72,
-     "vw": 9.4,
+     "text": "Clásicos en vivo",
+     "words": 3,
+     "chars": 16,
+     "lines": 1,
+     "size": 53.8,
+     "vw": 7,
      "font": "Stack Sans Headline",
      "weight": 300,
      "tracking": -0.022,
-     "leading": 1,
+     "leading": 0.95,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "center",
      "position": "center",
-     "widthRatio": 0.8,
-     "top": 402,
+     "widthRatio": 0.5,
+     "top": 220,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
-     "lines": 2,
-     "size": 72,
+     "text": "Clásicos en vivo",
+     "words": 3,
+     "lines": 1,
+     "size": 53.8,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo Clásicos en vivo",
-      "words": 6,
-      "chars": 33,
-      "lines": 2,
-      "size": 72,
-      "vw": 9.4,
+      "text": "Clásicos en vivo",
+      "words": 3,
+      "chars": 16,
+      "lines": 1,
+      "size": 53.8,
+      "vw": 7,
       "font": "Stack Sans Headline",
       "weight": 300,
       "tracking": -0.022,
-      "leading": 1,
+      "leading": 0.95,
       "upper": false,
       "italic": false,
       "mono": false,
       "align": "center",
       "position": "center",
-      "widthRatio": 0.8,
-      "top": 402,
+      "widthRatio": 0.5,
+      "top": 220,
       "tag": "h1",
       "kind": "heading"
      },
      {
-      "text": "Michael Phun Cielos",
-      "words": 3,
-      "chars": 19,
+      "text": "Free Bird",
+      "words": 2,
+      "chars": 9,
       "lines": 1,
       "size": 26.8,
       "vw": 3.5,
@@ -707,9 +703,9 @@
       "italic": false,
       "mono": false,
       "align": "left",
-      "position": "left",
-      "widthRatio": 0.48,
-      "top": 804,
+      "position": "center",
+      "widthRatio": 0.35,
+      "top": 712,
       "tag": "p",
       "kind": "statement"
      },
@@ -966,7 +962,7 @@
       "kind": "statement"
      },
      {
-      "text": "16:11",
+      "text": "13:32",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -1015,9 +1011,10 @@
       18,
       27,
       45,
+      54,
       72
      ],
-     "sizeCount": 5,
+     "sizeCount": 6,
      "notLoaded": [],
      "body": {
       "font": "Stack Sans Text",
@@ -1025,14 +1022,14 @@
       "leading": 1.5,
       "weight": 500,
       "tracking": 0,
-      "contrast": null
+      "contrast": 19.6
      },
      "measureChars": 112,
      "max": {
       "size": 72,
       "vw": 9.4,
       "font": "Stack Sans Headline",
-      "text": "Clásicos"
+      "text": "Los 60"
      },
      "monoShare": 0,
      "monoProseShare": 0,
@@ -1041,8 +1038,8 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.05,
-     "centerShare": 0.06,
+     "upperShare": 0.03,
+     "centerShare": 0.05,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1066,43 +1063,43 @@
        }
       },
       {
-       "color": "#ff0101",
-       "top": 510,
+       "color": "#0b0a0b",
+       "top": 948,
+       "hsl": {
+        "h": 300,
+        "s": 0.05,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#fe0100",
+       "top": 2362,
        "hsl": {
         "h": 0,
         "s": 1,
         "l": 0.5
-       }
-      },
-      {
-       "color": "#0a0a0a",
-       "top": 948,
-       "hsl": {
-        "h": 0,
-        "s": 0,
-        "l": 0.04
        }
       }
      ],
      "textColors": [
       {
        "color": "#fffefe",
-       "share": 0.71
+       "share": 0.72
       },
       {
-       "color": "#0a0a0a",
+       "color": "#0b0a0b",
        "share": 0.28
       },
       {
-       "color": "#ff0101",
+       "color": "#fe0100",
        "share": 0.01
       }
      ],
      "button": {
-      "bg": "#0a0a0a",
+      "bg": "#0b0a0b",
       "hsl": {
-       "h": 0,
-       "s": 0,
+       "h": 300,
+       "s": 0.05,
        "l": 0.04
       },
       "fg": "#fffefe"
@@ -1137,7 +1134,7 @@
      "blurred": 0,
      "roundedBoxes": 0,
      "boxRadius": 0,
-     "squareMedia": 13,
+     "squareMedia": 14,
      "roundedMedia": 0,
      "mediaRadius": 0,
      "textShadow": 0,
@@ -1145,8 +1142,12 @@
     },
     "heroMedia": [
      {
+      "type": "img",
+      "ratio": 0.15
+     },
+     {
       "type": "svg",
-      "ratio": 0.08
+      "ratio": 0.14
      }
     ],
     "nav": {
@@ -1169,7 +1170,7 @@
    "load": "load",
    "screens": 8,
    "filled": [
-    0.58,
+    0.52,
     1,
     0.56,
     0.96,
@@ -1194,20 +1195,21 @@
     "page": {
      "height": 6228,
      "screens": 7.4,
-     "words": 369,
-     "img": 26,
+     "words": 362,
+     "img": 27,
      "video": 1,
      "canvas": 0,
-     "svg": 8,
+     "svg": 9,
      "sections": 7,
      "horizontalOverflow": 0,
      "overflowCulprits": [],
      "uiFragments": 0,
      "uiAbuse": false,
-     "realPictures": 4,
+     "realPictures": 5,
      "videoCount": 1,
      "uiPictures": 0,
      "pictureSamples": [
+      "600x600bb.jpg",
       "festival-rock-1970.webp",
       "flying-v-hendrix.webp",
       "concierto-rock-1970.webp"
@@ -1218,59 +1220,59 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
-     "chars": 33,
+     "text": "Clásicos en vivo",
+     "words": 3,
+     "chars": 16,
      "lines": 2,
-     "size": 60.5,
-     "vw": 15.5,
+     "size": 58.5,
+     "vw": 15,
      "font": "Stack Sans Headline",
      "weight": 300,
      "tracking": -0.022,
-     "leading": 1,
+     "leading": 0.95,
      "upper": false,
      "italic": false,
      "mono": false,
      "align": "center",
      "position": "center",
-     "widthRatio": 0.92,
-     "top": 305,
+     "widthRatio": 0.57,
+     "top": 137,
      "tag": "h1",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo Clásicos en vivo",
-     "words": 6,
+     "text": "Clásicos en vivo",
+     "words": 3,
      "lines": 2,
-     "size": 60.5,
+     "size": 58.5,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo Clásicos en vivo",
-      "words": 6,
-      "chars": 33,
+      "text": "Clásicos en vivo",
+      "words": 3,
+      "chars": 16,
       "lines": 2,
-      "size": 60.5,
-      "vw": 15.5,
+      "size": 58.5,
+      "vw": 15,
       "font": "Stack Sans Headline",
       "weight": 300,
       "tracking": -0.022,
-      "leading": 1,
+      "leading": 0.95,
       "upper": false,
       "italic": false,
       "mono": false,
       "align": "center",
       "position": "center",
-      "widthRatio": 0.92,
-      "top": 305,
+      "widthRatio": 0.57,
+      "top": 137,
       "tag": "h1",
       "kind": "heading"
      },
      {
-      "text": "Michael Phun Cielos",
-      "words": 3,
-      "chars": 19,
+      "text": "Free Bird",
+      "words": 2,
+      "chars": 9,
       "lines": 1,
       "size": 22,
       "vw": 5.6,
@@ -1283,8 +1285,8 @@
       "mono": false,
       "align": "left",
       "position": "right",
-      "widthRatio": 0.72,
-      "top": 640,
+      "widthRatio": 0.4,
+      "top": 565,
       "tag": "p",
       "kind": "statement"
      },
@@ -1541,7 +1543,7 @@
       "kind": "statement"
      },
      {
-      "text": "16:12",
+      "text": "13:32",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -1592,10 +1594,9 @@
       22,
       33,
       59,
-      61,
       72
      ],
-     "sizeCount": 8,
+     "sizeCount": 7,
      "notLoaded": [],
      "body": {
       "font": "Stack Sans Text",
@@ -1603,7 +1604,7 @@
       "leading": 1.5,
       "weight": 500,
       "tracking": 0,
-      "contrast": null
+      "contrast": 19.6
      },
      "measureChars": 57,
      "max": {
@@ -1619,8 +1620,8 @@
      "microLabels": 0,
      "microLabelShare": 0,
      "microSamples": [],
-     "upperShare": 0.05,
-     "centerShare": 0.02,
+     "upperShare": 0.03,
+     "centerShare": 0.05,
      "smallText": 0
     },
     "eyebrows": [],
@@ -1644,8 +1645,17 @@
        }
       },
       {
-       "color": "#ff0101",
-       "top": 396,
+       "color": "#0b0a0b",
+       "top": 768,
+       "hsl": {
+        "h": 300,
+        "s": 0.05,
+        "l": 0.04
+       }
+      },
+      {
+       "color": "#fe0100",
+       "top": 2356,
        "hsl": {
         "h": 0,
         "s": 1,
@@ -1653,20 +1663,11 @@
        }
       },
       {
-       "color": "#0a0a0a",
-       "top": 768,
-       "hsl": {
-        "h": 0,
-        "s": 0,
-        "l": 0.04
-       }
-      },
-      {
-       "color": "#1a1a1a",
+       "color": "#1b1a1b",
        "top": 5727,
        "hsl": {
-        "h": 0,
-        "s": 0,
+        "h": 300,
+        "s": 0.02,
         "l": 0.1
        }
       }
@@ -1674,22 +1675,22 @@
      "textColors": [
       {
        "color": "#fffefe",
-       "share": 0.71
+       "share": 0.72
       },
       {
-       "color": "#0a0a0a",
-       "share": 0.28
+       "color": "#0b0a0b",
+       "share": 0.27
       },
       {
-       "color": "#ff0101",
+       "color": "#fe0100",
        "share": 0.01
       }
      ],
      "button": {
-      "bg": "#0a0a0a",
+      "bg": "#0b0a0b",
       "hsl": {
-       "h": 0,
-       "s": 0,
+       "h": 300,
+       "s": 0.05,
        "l": 0.04
       },
       "fg": "#fffefe"
@@ -1700,7 +1701,7 @@
      "count": 4,
      "inHero": 2,
      "radius": 0,
-     "height": 64,
+     "height": 50,
      "withShadow": 0,
      "withGradient": 0,
      "mono": 0,
@@ -1724,13 +1725,18 @@
      "blurred": 0,
      "roundedBoxes": 0,
      "boxRadius": 0,
-     "squareMedia": 4,
+     "squareMedia": 5,
      "roundedMedia": 0,
      "mediaRadius": 0,
      "textShadow": 0,
      "cardRows": []
     },
-    "heroMedia": [],
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.14
+     }
+    ],
     "nav": {
      "links": 6,
      "fixed": false,

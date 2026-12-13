@@ -193,22 +193,26 @@
     <!-- ═════════ Inicio ═════════ -->
     <template v-if="route === ''">
       <!-- Hero: dos campos, blanco arriba y rojo abajo. La costura corta la segunda línea del titular. -->
-      <section class="hero">
-        <div class="hero-paper"></div>
-        <div class="hero-red"></div>
-
-        <h1 class="wl lines" tabindex="-1">
-          <span class="wl-ink">
+      <!-- Inicio: la portada de lo que suena como funda de vinilo, centrada sobre la
+           costura blanco/rojo; el disco asoma y sale de la funda mientras suena. -->
+      <section class="hero" :class="{ spinning: p.playing }">
+        <div class="hero-top">
+          <h1 class="wl lines" tabindex="-1">
             <span class="line"><span data-line style="--i:0">Clásicos</span></span>
             <span class="line"><span data-line style="--i:1">en vivo</span></span>
-          </span>
-          <span class="wl-accent" aria-hidden="true">
-            <span class="line"><span data-line style="--i:0">Clásicos</span></span>
-            <span class="line"><span data-line style="--i:1">en vivo</span></span>
-          </span>
-        </h1>
+          </h1>
+          <p class="hero-sub">{{ cfg.slogan }} Rock clásico de los 60 a los 90, las 24 horas.</p>
+        </div>
 
-        <p class="hero-sub">{{ cfg.slogan }} Rock clásico de los 60 a los 90, las 24 horas.</p>
+        <div class="record" aria-hidden="true">
+          <div class="record-disc">
+            <div class="vinyl"><svg viewBox="0 0 200 200"><use href="#vinyl" /></svg><img :src="cfg.logos.icon" alt="" /></div>
+          </div>
+          <div class="sleeve">
+            <img v-if="p.artwork" :src="p.artwork" alt="" />
+            <img v-else class="sleeve-logo" :src="cfg.logos.icon" alt="" />
+          </div>
+        </div>
 
         <div class="hero-live">
           <button class="play-big" :class="{ 'is-loading': p.loading }" @click="player.toggle()"
@@ -225,13 +229,9 @@
               <div class="eq eq-hero" :class="eqClass" aria-hidden="true">
                 <span v-for="(b, i) in bars24" :key="i" :style="b"></span>
               </div>
-              <p>{{ p.playing ? 'Sonando en vivo' : p.loading ? 'Conectando…' : 'Toca play para escuchar' }}</p>
+              <p>{{ p.playing ? 'Sonando en vivo' : p.loading ? 'Conectando…' : 'Toca play para escuchar' }}<span class="np-count" v-if="p.listeners > 0"> · {{ p.listeners }} escuchando</span></p>
             </div>
           </div>
-        </div>
-
-        <div class="hero-vinyl" :class="{ spinning: p.playing }" aria-hidden="true">
-          <div class="vinyl"><svg viewBox="0 0 200 200"><use href="#vinyl" /></svg><img :src="cfg.logos.icon" alt="" /></div>
         </div>
       </section>
 
