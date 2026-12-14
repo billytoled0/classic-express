@@ -1,6 +1,6 @@
 {
  "url": "index.html",
- "at": "2026-12-13T18:32:06.227Z",
+ "at": "2026-12-14T15:15:21.454Z",
  "allow": [
   "covered-text"
  ],
@@ -11,7 +11,7 @@
    "load": "load",
    "screens": 7,
    "filled": [
-    0.26,
+    0.31,
     0.96,
     0.64,
     0.91,
@@ -20,8 +20,8 @@
     0.87
    ],
    "motion": {
-    "elements": 31,
-    "css": 13,
+    "elements": 28,
+    "css": 10,
     "transitions": 18,
     "scripted": 0,
     "videos": 1,
@@ -35,7 +35,7 @@
     "page": {
      "height": 5811,
      "screens": 6.5,
-     "words": 369,
+     "words": 351,
      "img": 27,
      "video": 1,
      "canvas": 0,
@@ -45,18 +45,18 @@
      "overflowCulprits": [],
      "uiFragments": 0,
      "uiAbuse": false,
-     "realPictures": 19,
+     "realPictures": 20,
      "videoCount": 1,
      "uiPictures": 0,
      "pictureSamples": [
+      "icon.webp",
       "600x600bb.jpg",
       "festival-rock-1970.webp",
       "flying-v-hendrix.webp",
       "rockola-wurlitzer-1100.webp",
       "concierto-rock-1970.webp",
       "festival-rock-1970.webp",
-      "marshall-plexi-1968.webp",
-      "disqueria-1963.webp"
+      "marshall-plexi-1968.webp"
      ],
      "blendText": 0,
      "sideScrollers": 0,
@@ -64,59 +64,38 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo",
+     "text": "Jack & Diane",
      "words": 3,
-     "chars": 16,
+     "chars": 12,
      "lines": 1,
-     "size": 100.8,
-     "vw": 7,
-     "font": "Stack Sans Headline",
-     "weight": 300,
-     "tracking": -0.022,
-     "leading": 0.95,
+     "size": 36,
+     "vw": 2.5,
+     "font": "Stack Sans Text",
+     "weight": 400,
+     "tracking": 0,
+     "leading": 1.15,
      "upper": false,
      "italic": false,
      "mono": false,
-     "align": "center",
+     "align": "left",
      "position": "center",
-     "widthRatio": 0.5,
-     "top": 133,
-     "tag": "h1",
+     "widthRatio": 0.15,
+     "top": 657,
+     "tag": "p",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo",
-     "words": 3,
+     "text": "CLASSIC, rock clásico en vivo",
+     "words": 5,
      "lines": 1,
-     "size": 100.8,
+     "size": 38,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo",
+      "text": "Jack & Diane",
       "words": 3,
-      "chars": 16,
-      "lines": 1,
-      "size": 100.8,
-      "vw": 7,
-      "font": "Stack Sans Headline",
-      "weight": 300,
-      "tracking": -0.022,
-      "leading": 0.95,
-      "upper": false,
-      "italic": false,
-      "mono": false,
-      "align": "center",
-      "position": "center",
-      "widthRatio": 0.5,
-      "top": 133,
-      "tag": "h1",
-      "kind": "heading"
-     },
-     {
-      "text": "Free Bird",
-      "words": 2,
-      "chars": 9,
+      "chars": 12,
       "lines": 1,
       "size": 36,
       "vw": 2.5,
@@ -129,10 +108,10 @@
       "mono": false,
       "align": "left",
       "position": "center",
-      "widthRatio": 0.19,
-      "top": 629,
+      "widthRatio": 0.15,
+      "top": 657,
       "tag": "p",
-      "kind": "statement"
+      "kind": "heading"
      },
      {
       "text": "Rock clásico de los 60 a los 90, elegido tema por tema y sonando sin cortes, día y noche.",
@@ -366,7 +345,7 @@
       "kind": "statement"
      },
      {
-      "text": "13:32",
+      "text": "10:15",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -409,11 +388,11 @@
      }
     ],
     "headingSummary": {
-     "count": 15,
+     "count": 14,
      "maxLines": 2,
      "over2Lines": 0,
-     "statements": 8,
-     "centered": 1,
+     "statements": 7,
+     "centered": 0,
      "medianWords": 2,
      "mixedFontHeadings": 0
     },
@@ -421,12 +400,12 @@
      "families": [
       {
        "family": "Stack Sans Text",
-       "share": 0.96,
+       "share": 0.97,
        "mono": false
       },
       {
        "family": "Stack Sans Headline",
-       "share": 0.04,
+       "share": 0.03,
        "mono": false
       }
      ],
@@ -436,18 +415,17 @@
       19,
       36,
       64,
-      101,
       130
      ],
-     "sizeCount": 6,
+     "sizeCount": 5,
      "notLoaded": [],
      "body": {
       "font": "Stack Sans Text",
       "size": 19,
       "leading": 1.5,
-      "weight": 500,
+      "weight": 400,
       "tracking": 0,
-      "contrast": 19.6
+      "contrast": 19.7
      },
      "measureChars": 202,
      "max": {
@@ -464,25 +442,25 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.03,
-     "centerShare": 0.05,
+     "centerShare": 0.01,
      "smallText": 0
     },
     "eyebrows": [],
     "numbered": [],
     "color": {
-     "bodyBg": "#fffefe",
+     "bodyBg": "#fefffe",
      "bodyBgHsl": {
-      "h": 0,
+      "h": 120,
       "s": 1,
       "l": 1
      },
      "dark": false,
      "sectionBgs": [
       {
-       "color": "#fffefe",
+       "color": "#fefffe",
        "top": 72,
        "hsl": {
-        "h": 0,
+        "h": 120,
         "s": 1,
         "l": 1
        }
@@ -497,7 +475,7 @@
        }
       },
       {
-       "color": "#fe0100",
+       "color": "#ff0101",
        "top": 2372,
        "hsl": {
         "h": 0,
@@ -508,16 +486,12 @@
      ],
      "textColors": [
       {
-       "color": "#fffefe",
-       "share": 0.72
+       "color": "#fefffe",
+       "share": 0.75
       },
       {
        "color": "#0b0a0b",
-       "share": 0.28
-      },
-      {
-       "color": "#fe0100",
-       "share": 0.01
+       "share": 0.25
       }
      ],
      "button": {
@@ -527,7 +501,7 @@
        "s": 0.05,
        "l": 0.04
       },
-      "fg": "#fffefe"
+      "fg": "#fefffe"
      },
      "lowContrast": []
     },
@@ -565,7 +539,16 @@
      "textShadow": 0,
      "cardRows": []
     },
-    "heroMedia": [],
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.16
+     },
+     {
+      "type": "svg",
+      "ratio": 0.14
+     }
+    ],
     "nav": {
      "links": 6,
      "fixed": false,
@@ -586,7 +569,7 @@
    "load": "load",
    "screens": 7,
    "filled": [
-    0.42,
+    0.46,
     0.97,
     0.73,
     0.98,
@@ -595,8 +578,8 @@
     1
    ],
    "motion": {
-    "elements": 30,
-    "css": 13,
+    "elements": 27,
+    "css": 10,
     "transitions": 17,
     "scripted": 0,
     "videos": 1,
@@ -610,7 +593,7 @@
     "page": {
      "height": 6681,
      "screens": 6.5,
-     "words": 369,
+     "words": 351,
      "img": 27,
      "video": 1,
      "canvas": 0,
@@ -620,18 +603,18 @@
      "overflowCulprits": [],
      "uiFragments": 0,
      "uiAbuse": false,
-     "realPictures": 18,
+     "realPictures": 19,
      "videoCount": 1,
      "uiPictures": 0,
      "pictureSamples": [
+      "icon.webp",
       "600x600bb.jpg",
       "festival-rock-1970.webp",
       "flying-v-hendrix.webp",
       "concierto-rock-1970.webp",
       "festival-rock-1970.webp",
       "marshall-plexi-1968.webp",
-      "disqueria-1963.webp",
-      "bateria-slingerland.webp"
+      "disqueria-1963.webp"
      ],
      "blendText": 0,
      "sideScrollers": 0,
@@ -639,59 +622,38 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo",
+     "text": "Jack & Diane",
      "words": 3,
-     "chars": 16,
+     "chars": 12,
      "lines": 1,
-     "size": 53.8,
-     "vw": 7,
-     "font": "Stack Sans Headline",
-     "weight": 300,
-     "tracking": -0.022,
-     "leading": 0.95,
+     "size": 26.8,
+     "vw": 3.5,
+     "font": "Stack Sans Text",
+     "weight": 400,
+     "tracking": 0,
+     "leading": 1.15,
      "upper": false,
      "italic": false,
      "mono": false,
-     "align": "center",
+     "align": "left",
      "position": "center",
-     "widthRatio": 0.5,
-     "top": 220,
-     "tag": "h1",
+     "widthRatio": 0.21,
+     "top": 725,
+     "tag": "p",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo",
-     "words": 3,
+     "text": "CLASSIC, rock clásico en vivo",
+     "words": 5,
      "lines": 1,
-     "size": 53.8,
+     "size": 35.8,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo",
+      "text": "Jack & Diane",
       "words": 3,
-      "chars": 16,
-      "lines": 1,
-      "size": 53.8,
-      "vw": 7,
-      "font": "Stack Sans Headline",
-      "weight": 300,
-      "tracking": -0.022,
-      "leading": 0.95,
-      "upper": false,
-      "italic": false,
-      "mono": false,
-      "align": "center",
-      "position": "center",
-      "widthRatio": 0.5,
-      "top": 220,
-      "tag": "h1",
-      "kind": "heading"
-     },
-     {
-      "text": "Free Bird",
-      "words": 2,
-      "chars": 9,
+      "chars": 12,
       "lines": 1,
       "size": 26.8,
       "vw": 3.5,
@@ -704,10 +666,10 @@
       "mono": false,
       "align": "left",
       "position": "center",
-      "widthRatio": 0.35,
-      "top": 712,
+      "widthRatio": 0.21,
+      "top": 725,
       "tag": "p",
-      "kind": "statement"
+      "kind": "heading"
      },
      {
       "text": "Rock clásico de los 60 a los 90, elegido tema por tema y sonando sin cortes, día y noche.",
@@ -962,7 +924,7 @@
       "kind": "statement"
      },
      {
-      "text": "13:32",
+      "text": "10:15",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -984,11 +946,11 @@
      }
     ],
     "headingSummary": {
-     "count": 15,
+     "count": 14,
      "maxLines": 2,
      "over2Lines": 0,
-     "statements": 8,
-     "centered": 1,
+     "statements": 7,
+     "centered": 0,
      "medianWords": 2,
      "mixedFontHeadings": 0
     },
@@ -996,12 +958,12 @@
      "families": [
       {
        "family": "Stack Sans Text",
-       "share": 0.96,
+       "share": 0.97,
        "mono": false
       },
       {
        "family": "Stack Sans Headline",
-       "share": 0.04,
+       "share": 0.03,
        "mono": false
       }
      ],
@@ -1011,18 +973,17 @@
       18,
       27,
       45,
-      54,
       72
      ],
-     "sizeCount": 6,
+     "sizeCount": 5,
      "notLoaded": [],
      "body": {
       "font": "Stack Sans Text",
       "size": 17.9,
       "leading": 1.5,
-      "weight": 500,
+      "weight": 400,
       "tracking": 0,
-      "contrast": 19.6
+      "contrast": 19.7
      },
      "measureChars": 112,
      "max": {
@@ -1039,25 +1000,25 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.03,
-     "centerShare": 0.05,
+     "centerShare": 0.01,
      "smallText": 0
     },
     "eyebrows": [],
     "numbered": [],
     "color": {
-     "bodyBg": "#fffefe",
+     "bodyBg": "#fefffe",
      "bodyBgHsl": {
-      "h": 0,
+      "h": 120,
       "s": 1,
       "l": 1
      },
      "dark": false,
      "sectionBgs": [
       {
-       "color": "#fffefe",
+       "color": "#fefffe",
        "top": 72,
        "hsl": {
-        "h": 0,
+        "h": 120,
         "s": 1,
         "l": 1
        }
@@ -1072,7 +1033,7 @@
        }
       },
       {
-       "color": "#fe0100",
+       "color": "#ff0101",
        "top": 2362,
        "hsl": {
         "h": 0,
@@ -1083,16 +1044,12 @@
      ],
      "textColors": [
       {
-       "color": "#fffefe",
-       "share": 0.72
+       "color": "#fefffe",
+       "share": 0.75
       },
       {
        "color": "#0b0a0b",
-       "share": 0.28
-      },
-      {
-       "color": "#fe0100",
-       "share": 0.01
+       "share": 0.25
       }
      ],
      "button": {
@@ -1102,7 +1059,7 @@
        "s": 0.05,
        "l": 0.04
       },
-      "fg": "#fffefe"
+      "fg": "#fefffe"
      },
      "lowContrast": []
     },
@@ -1143,11 +1100,11 @@
     "heroMedia": [
      {
       "type": "img",
-      "ratio": 0.15
+      "ratio": 0.27
      },
      {
       "type": "svg",
-      "ratio": 0.14
+      "ratio": 0.24
      }
     ],
     "nav": {
@@ -1170,7 +1127,7 @@
    "load": "load",
    "screens": 8,
    "filled": [
-    0.52,
+    0.42,
     1,
     0.56,
     0.96,
@@ -1180,8 +1137,8 @@
     1
    ],
    "motion": {
-    "elements": 30,
-    "css": 13,
+    "elements": 27,
+    "css": 10,
     "transitions": 17,
     "scripted": 0,
     "videos": 1,
@@ -1195,7 +1152,7 @@
     "page": {
      "height": 6228,
      "screens": 7.4,
-     "words": 362,
+     "words": 351,
      "img": 27,
      "video": 1,
      "canvas": 0,
@@ -1220,59 +1177,38 @@
      "emoji": []
     },
     "hero": {
-     "text": "Clásicos en vivo",
+     "text": "Jack & Diane",
      "words": 3,
-     "chars": 16,
-     "lines": 2,
-     "size": 58.5,
-     "vw": 15,
-     "font": "Stack Sans Headline",
-     "weight": 300,
-     "tracking": -0.022,
-     "leading": 0.95,
+     "chars": 12,
+     "lines": 1,
+     "size": 22,
+     "vw": 5.6,
+     "font": "Stack Sans Text",
+     "weight": 400,
+     "tracking": 0,
+     "leading": 1.15,
      "upper": false,
      "italic": false,
      "mono": false,
-     "align": "center",
-     "position": "center",
-     "widthRatio": 0.57,
-     "top": 137,
-     "tag": "h1",
+     "align": "left",
+     "position": "right",
+     "widthRatio": 0.4,
+     "top": 546,
+     "tag": "p",
      "kind": "heading"
     },
     "h1": {
-     "text": "Clásicos en vivo",
-     "words": 3,
-     "lines": 2,
-     "size": 58.5,
+     "text": "CLASSIC, rock clásico en vivo",
+     "words": 5,
+     "lines": 1,
+     "size": 34,
      "font": "Stack Sans Headline"
     },
     "headings": [
      {
-      "text": "Clásicos en vivo",
+      "text": "Jack & Diane",
       "words": 3,
-      "chars": 16,
-      "lines": 2,
-      "size": 58.5,
-      "vw": 15,
-      "font": "Stack Sans Headline",
-      "weight": 300,
-      "tracking": -0.022,
-      "leading": 0.95,
-      "upper": false,
-      "italic": false,
-      "mono": false,
-      "align": "center",
-      "position": "center",
-      "widthRatio": 0.57,
-      "top": 137,
-      "tag": "h1",
-      "kind": "heading"
-     },
-     {
-      "text": "Free Bird",
-      "words": 2,
-      "chars": 9,
+      "chars": 12,
       "lines": 1,
       "size": 22,
       "vw": 5.6,
@@ -1286,9 +1222,9 @@
       "align": "left",
       "position": "right",
       "widthRatio": 0.4,
-      "top": 565,
+      "top": 546,
       "tag": "p",
-      "kind": "statement"
+      "kind": "heading"
      },
      {
       "text": "Rock clásico de los 60 a los 90, elegido tema por tema y sonando sin cortes, día y noche.",
@@ -1543,7 +1479,7 @@
       "kind": "statement"
      },
      {
-      "text": "13:32",
+      "text": "10:15",
       "words": 1,
       "chars": 5,
       "lines": 1,
@@ -1565,11 +1501,11 @@
      }
     ],
     "headingSummary": {
-     "count": 15,
+     "count": 14,
      "maxLines": 3,
      "over2Lines": 0,
-     "statements": 8,
-     "centered": 1,
+     "statements": 7,
+     "centered": 0,
      "medianWords": 2,
      "mixedFontHeadings": 0
     },
@@ -1577,12 +1513,12 @@
      "families": [
       {
        "family": "Stack Sans Text",
-       "share": 0.96,
+       "share": 0.97,
        "mono": false
       },
       {
        "family": "Stack Sans Headline",
-       "share": 0.04,
+       "share": 0.03,
        "mono": false
       }
      ],
@@ -1602,9 +1538,9 @@
       "font": "Stack Sans Text",
       "size": 17,
       "leading": 1.5,
-      "weight": 500,
+      "weight": 400,
       "tracking": 0,
-      "contrast": 19.6
+      "contrast": 19.7
      },
      "measureChars": 57,
      "max": {
@@ -1621,25 +1557,25 @@
      "microLabelShare": 0,
      "microSamples": [],
      "upperShare": 0.03,
-     "centerShare": 0.05,
+     "centerShare": 0.01,
      "smallText": 0
     },
     "eyebrows": [],
     "numbered": [],
     "color": {
-     "bodyBg": "#fffefe",
+     "bodyBg": "#fefffe",
      "bodyBgHsl": {
-      "h": 0,
+      "h": 120,
       "s": 1,
       "l": 1
      },
      "dark": false,
      "sectionBgs": [
       {
-       "color": "#fffefe",
+       "color": "#fefffe",
        "top": 104,
        "hsl": {
-        "h": 0,
+        "h": 120,
         "s": 1,
         "l": 1
        }
@@ -1654,7 +1590,7 @@
        }
       },
       {
-       "color": "#fe0100",
+       "color": "#ff0101",
        "top": 2356,
        "hsl": {
         "h": 0,
@@ -1663,10 +1599,10 @@
        }
       },
       {
-       "color": "#1b1a1b",
+       "color": "#1b1b1a",
        "top": 5727,
        "hsl": {
-        "h": 300,
+        "h": 60,
         "s": 0.02,
         "l": 0.1
        }
@@ -1674,16 +1610,12 @@
      ],
      "textColors": [
       {
-       "color": "#fffefe",
-       "share": 0.72
+       "color": "#fefffe",
+       "share": 0.75
       },
       {
        "color": "#0b0a0b",
-       "share": 0.27
-      },
-      {
-       "color": "#fe0100",
-       "share": 0.01
+       "share": 0.25
       }
      ],
      "button": {
@@ -1693,7 +1625,7 @@
        "s": 0.05,
        "l": 0.04
       },
-      "fg": "#fffefe"
+      "fg": "#fefffe"
      },
      "lowContrast": []
     },
@@ -1734,7 +1666,11 @@
     "heroMedia": [
      {
       "type": "img",
-      "ratio": 0.14
+      "ratio": 0.2
+     },
+     {
+      "type": "svg",
+      "ratio": 0.18
      }
     ],
     "nav": {
@@ -1759,6 +1695,16 @@
    "width": 1440,
    "message": "Longest paragraph runs about 202 characters per line.",
    "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch).",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "focal-point",
+   "width": 1440,
+   "message": "The first screen has no dominant element: the largest type is 36px (2.5vw) and no single picture holds a third of the viewport.",
+   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw.",
    "alsoAt": [
     768
    ]
