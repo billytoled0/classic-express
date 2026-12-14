@@ -389,18 +389,10 @@
         <svg><use :href="p.playing || p.loading ? '#i-pause' : '#i-play'" /></svg>
       </button>
 
-      <div class="pb-disc" :class="{ spinning: p.playing }" aria-hidden="true">
-        <div class="vinyl"><svg viewBox="0 0 200 200"><use href="#vinyl" /></svg><img :src="p.artwork || cfg.logos.icon" alt="" /></div>
-      </div>
-
       <div class="pb-meta">
         <p class="live-badge" :class="{ 'has-count': p.listeners > 0 }"><span class="live-dot" :class="{ on: p.playing }"></span><span class="live-word">En vivo</span><span class="live-count" v-if="p.listeners > 0"><span class="lc-long">· {{ listenersText }}</span><span class="lc-short">{{ p.listeners }} escuchando</span></span></p>
         <p class="pb-title" v-if="p.metaReady">{{ p.title }}<span class="pb-artist" v-if="p.artist"> · {{ p.artist }}</span></p>
         <span class="skel" v-else style="width: 60%"></span>
-      </div>
-
-      <div class="eq eq-bar" :class="eqClass" aria-hidden="true">
-        <span v-for="(b, i) in bars16" :key="i" :style="b"></span>
       </div>
 
       <button class="pb-share" @click="share()" aria-label="Compartir lo que suena">

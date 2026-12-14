@@ -371,8 +371,8 @@ p { text-wrap: pretty; }
 }
 .pb-inner {
   display: grid; align-items: center; gap: 12px;
-  grid-template-columns: 44px minmax(0, 1fr) auto auto 52px;
-  grid-template-areas: 'disc meta share vol play';
+  grid-template-columns: minmax(0, 1fr) auto auto 52px;
+  grid-template-areas: 'meta share vol play';
   height: var(--bar-h); padding-inline: var(--m); max-width: 1440px; margin-inline: auto;
 }
 .pb-play {
@@ -388,7 +388,6 @@ p { text-wrap: pretty; }
   content: ''; position: absolute; inset: 6px; border: 2px solid transparent; border-top-color: currentColor;
   border-radius: 50%; animation: spin 0.9s linear infinite;
 }
-.pb-disc { grid-area: disc; width: 44px; }
 .pb-meta { grid-area: meta; display: grid; gap: 2px; min-width: 0; }
 .live-badge { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step-small); font-weight: 500; }
 .live-badge { white-space: nowrap; }
@@ -401,7 +400,6 @@ p { text-wrap: pretty; }
 }
 .pb-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pb-artist { font-weight: 400; opacity: 0.8; }
-.eq-bar { display: none; grid-area: eq; height: 34px; width: 150px; }
 
 .pb-vol { grid-area: vol; position: relative; display: flex; align-items: center; }
 .pb-vol-panel { display: flex; align-items: center; gap: 10px; }
@@ -447,8 +445,7 @@ p { text-wrap: pretty; }
   .pb-vol input { width: 170px; height: 28px; }
 }
 @media (min-width: 768px) {
-  .pb-inner { grid-template-columns: 52px 44px minmax(0, 1fr) auto auto auto; grid-template-areas: 'play disc meta eq share vol'; gap: 16px; }
-  .eq-bar { display: flex; }
+  .pb-inner { grid-template-columns: 52px minmax(0, 1fr) auto auto; grid-template-areas: 'play meta share vol'; gap: 16px; }
 }
 .pb-status:empty { display: none; }
 .pb-status {

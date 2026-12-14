@@ -222,7 +222,7 @@ createApp({
       volPanel, volOpen,
       share, shareMsg, listenersText,
       blog, postDate,
-      eqClass, bars24: makeBars(24), bars16: makeBars(16),
+      eqClass, bars24: makeBars(24),
       year: new Date().getFullYear(),
     };
   },
