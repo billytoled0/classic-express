@@ -196,12 +196,9 @@
       <!-- Inicio: la portada de lo que suena como funda de vinilo, centrada sobre la
            costura blanco/rojo; el disco asoma y sale de la funda mientras suena. -->
       <section class="hero" :class="{ spinning: p.playing }">
+        <!-- Solo el reproductor a la vista; el titular queda para lectores de pantalla y Google -->
         <div class="hero-top">
-          <h1 class="wl lines" tabindex="-1">
-            <span class="line"><span data-line style="--i:0">Clásicos</span></span>
-            <span class="line"><span data-line style="--i:1">en vivo</span></span>
-          </h1>
-          <p class="hero-sub">{{ cfg.slogan }} Rock clásico de los 60 a los 90, las 24 horas.</p>
+          <h1 class="sr-only" tabindex="-1">CLASSIC, rock clásico en vivo</h1>
         </div>
 
         <div class="record" aria-hidden="true">

@@ -22,6 +22,10 @@ function splitTitle(raw) {
   return { artist: raw.slice(0, i).trim(), title: raw.slice(i + 3).trim() };
 }
 
+// Texto de búsqueda de carátula sin agregados de la radio que confunden al buscador:
+// "(2009 Remaster)", "- 1995", "[Live]".
+const searchTerm = (t) => t.replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/-\s*(19|20)\d\d\b/g, ' ').replace(/\s+/g, ' ').trim();
+
 // Año de la canción si viene en el título ("Overkill (1983)", "Mull Of Kintyre - 1977").
 function yearOf(raw) {
   const m = (raw ?? '').match(/\b(19[5-9]\d|20[0-2]\d)\b/);
@@ -99,4 +103,4 @@ const showsFor = (shows, day) =>
 const onAir = (show, now) =>
   show.dias.includes(now.day) && toMin(show.inicio) <= now.min && now.min < toMin(show.fin);
 
-if (typeof module === 'object') module.exports = { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, DAYS, DAY_LABELS, toMin, nowIn, showsFor, onAir };
+if (typeof module === 'object') module.exports = { cleanTitle, pickSource, splitTitle, searchTerm, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, DAYS, DAY_LABELS, toMin, nowIn, showsFor, onAir };

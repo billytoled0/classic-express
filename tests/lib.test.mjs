@@ -1,7 +1,7 @@
 // Ejecutar: node tests/lib.test.mjs
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const { cleanTitle, pickSource, splitTitle, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, nowIn, showsFor, onAir } = createRequire(import.meta.url)('../js/lib.js');
+const { cleanTitle, pickSource, splitTitle, searchTerm, yearOf, decadeOf, listenersLabel, shareText, safeUrl, normalizePosts, nowIn, showsFor, onAir } = createRequire(import.meta.url)('../js/lib.js');
 
 // Metadata
 assert.equal(cleanTitle('﻿ Men At Work - Overkill (1983) '), 'Men At Work - Overkill (1983)');
@@ -67,6 +67,11 @@ assert.equal(onAir(shows[0], now), true);
 assert.equal(onAir(shows[1], now), false);
 assert.equal(onAir(shows[0], { day: 'mie', min: 720 }), false); // fin exclusivo
 assert.equal(onAir(shows[2], { day: 'mie', min: 1439 }), true);
+
+// Búsqueda de carátula
+assert.equal(searchTerm('Bad Company Shooting Star (2009 Remaster)'), 'Bad Company Shooting Star');
+assert.equal(searchTerm('Annie Lennox A Whiter Shade Of Pale- 1995'), 'Annie Lennox A Whiter Shade Of Pale');
+assert.equal(searchTerm('Queen Love Of My Life [Live]'), 'Queen Love Of My Life');
 
 // Oyentes y compartir
 assert.equal(listenersLabel(null), '');

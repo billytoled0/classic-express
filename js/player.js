@@ -1,10 +1,13 @@
 // Reproductor del stream Icecast. Lógica portada de radio-expres-reloaded:
 // stop real (corta la descarga), reconexión con backoff, anti buffer-bloat,
 // metadata por status-json.xsl y carátula vía iTunes.
-// Usa: Vue (global) y cleanTitle / pickSource / splitTitle de lib.js.
+// Usa: Vue (global) y cleanTitle / pickSource / splitTitle / searchTerm de lib.js.
 
 const META_INTERVAL = 12_000;   // polling de "ahora suena"
-const MAX_BUFFER_AHEAD = 8;     // s de buffer por encima de esto → recarga silenciosa
+// s de buffer por encima de esto → recarga silenciosa. Icecast manda ~10 s de golpe
+// al conectar (burst) y Safari/iPhone los guarda todos: con un límite menor recargaba
+// en bucle y el audio se cortaba ~2 s cada ~15 s en el celular.
+const MAX_BUFFER_AHEAD = 30;
 const MAX_RECONNECT = 6;        // reintentos: 2s·4s·6s·8s·10s·10s
 const STALL_GRACE = 6_000;      // tiempo que se tolera un 'stalled' antes de reconectar
 const VOL_KEY = 'classic:volume';
@@ -219,17 +222,34 @@ function createPlayer(cfg) {
 
   async function fetchArtwork(raw) {
     if (!artCache.has(raw)) {
+      const term = state.artist ? `${state.artist} ${state.title}` : raw;
       let url = null;
       try {
-        const term = state.artist ? `${state.artist} ${state.title}` : raw;
         const res = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(term)}`,
           { signal: AbortSignal.timeout(4000) });
         const hit = (await res.json()).results?.[0];
         url = hit?.artworkUrl100?.replace('100x100', '600x600') ?? null;
       } catch {}
+      // En iPhone, iTunes redirige la búsqueda a la app de Música (musics://) y el
+      // fetch falla: ahí se busca en Deezer.
+      if (!url) url = await deezerArtwork(searchTerm(term));
       artCache.set(raw, url);
     }
     if (raw === lastRaw) { state.artwork = artCache.get(raw); updateSession(); }
+  }
+
+  // Deezer no manda CORS, pero acepta JSONP (un <script> con callback).
+  function deezerArtwork(term) {
+    return new Promise((resolve) => {
+      const cb = `__dz${Date.now()}`;
+      const el = document.createElement('script');
+      const done = (url) => { clearTimeout(timer); delete window[cb]; el.remove(); resolve(url); };
+      const timer = setTimeout(() => done(null), 4000);
+      window[cb] = (r) => done(r?.data?.[0]?.album?.cover_xl ?? null);
+      el.onerror = () => done(null);
+      el.src = `https://api.deezer.com/search?q=${encodeURIComponent(term)}&limit=1&output=jsonp&callback=${cb}`;
+      document.head.append(el);
+    });
   }
 
   fetchMeta();
