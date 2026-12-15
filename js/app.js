@@ -33,6 +33,7 @@ const STRIP = [
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const player = createPlayer(cfg);
 const p = player.state;
+const HOME_TITLE = document.title; // el del inicio vive en index.html: es el que muestra Google
 
 // Barra espaciadora = pausar / reanudar. No se toca cuando el foco está en algo que
 // ya usa el espacio (campos de texto, botones, enlaces, el slider) ni con modificadores.
@@ -137,7 +138,7 @@ createApp({
     const headerTone = computed(() => HEADER_TONE[route.value]);
     const setTitle = () => {
       const n = NAV.find((x) => x.id === route.value);
-      document.title = route.value ? `${n.label} · ${cfg.name}` : `${cfg.name} — ${cfg.slogan}`;
+      document.title = route.value ? `${n.label} · ${cfg.name}` : HOME_TITLE;
     };
     const focusMain = () => document.querySelector('main h1')?.focus();
     const afterRender = () => {
