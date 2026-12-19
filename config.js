@@ -38,8 +38,8 @@ const CLASSIC_CONFIG = {
   ],
 
   contact: {
-    whatsapp: '51900000000',          // solo dígitos, con código de país. PENDIENTE
-    whatsappLabel: '+51 900 000 000', // como se muestra en pantalla. PENDIENTE
+    whatsapp: '51972797936',          // solo dígitos, con código de país
+    whatsappLabel: '+51 972 797 936', // como se muestra en pantalla
     email: 'contacto@classicforever.com', // PENDIENTE confirmar
     city: 'Perú',                     // PENDIENTE
   },
