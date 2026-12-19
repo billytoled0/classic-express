@@ -22,7 +22,7 @@ const CLASSIC_CONFIG = {
 
   // Estadísticas: ID de Google Analytics 4 ("G-XXXXXXXXXX") o de Tag Manager ("GTM-XXXXXXX").
   // null = sin estadísticas. Con Tag Manager hay que configurar GA4 adentro (ver README).
-  gaId: 'GTM-WNNLGWGH',
+  gaId: 'G-L5WGG8T4B3',
 
   // El contador de oyentes aparece solo cuando hay MÁS de este número escuchando.
   minListeners: 10,

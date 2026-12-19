@@ -141,7 +141,7 @@ El título, la descripción y las etiquetas Open Graph están escritas en el `<h
 
 ## Estadísticas (Google Analytics)
 
-En `config.js` → `gaId` va el ID de Google Analytics 4 (`G-…`) o el de Google Tag Manager (`GTM-…`, el que está puesto ahora). Con `null` no se carga nada, y tampoco al abrir el archivo con doble clic.
+En `config.js` → `gaId` va el ID de Google Analytics 4 (`G-…`) o el de Google Tag Manager (`GTM-…`). Ahora está puesto el de GA4 directo, que no necesita configurar nada más. Con `null` no se carga nada, y tampoco al abrir el archivo con doble clic.
 
 Con **Tag Manager**, GA4 se configura adentro de Tag Manager (si no, no se registra nada):
 
