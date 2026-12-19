@@ -500,3 +500,5 @@ p { text-wrap: pretty; }
 .record::before { display: none; }
 .hero .eq-hero > span { background: var(--amber); }
 .live-dot { background: var(--amber); }
+/* Reflector: luz cálida desde arriba, detrás del disco, que se apaga hacia los bordes */
+.hero { background: radial-gradient(ellipse 70% 85% at 50% 0%, #841502 0%, #4A0A01 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
