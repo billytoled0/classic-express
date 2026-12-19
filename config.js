@@ -25,8 +25,8 @@ const CLASSIC_CONFIG = {
 
   // Logos web (derivados de assets/logos/, que guarda los originales).
   logos: {
-    header: 'assets/img/logo26-claro.webp', // horizontal texto crema, con lema
-    icon: 'assets/img/icono26.webp',        // círculo cobrizo con C crema
+    header: 'assets/img/logo-header.webp', // horizontal texto blanco, sin lema
+    icon: 'assets/img/icon.webp',          // círculo rojo con C blanca
   },
 
   // Carátula para la pantalla de bloqueo cuando la canción no tiene portada.

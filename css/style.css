@@ -479,20 +479,23 @@ p { text-wrap: pretty; }
   .live-dot.on::after, .skel, .strip-track { animation: none; }
 }
 
-/* ═════════ Paleta en grises (rama paleta-grises): la de escenario pasada a blanco y negro ═════════
-   Fondo #0E0E0E · Paneles #2E2E2E · Destacados #BDBDBD · Botones #F2F2F2 · Textos #EDEDED
-   Contraste: texto claro sobre fondo 16:1; fondo sobre gris claro 10:1 y sobre botones 17:1. */
+/* ═════════ Propuesta: negro cálido + rojo del logo + crema ═════════
+   Fondo #141110 · Paneles #221C1A · Destacados #FF0000 · Botones #FF0000 · Textos #F3EBDD
+   Contraste: crema sobre fondo 15:1; fondo sobre rojo 4.7:1 (botones y secciones rojas con texto oscuro). */
 :root {
-  --paper: #0E0E0E; --ink: #EDEDED; --red: #BDBDBD; --red-2: #F2F2F2; --red-3: #FFFFFF;
-  --ink-2: #2E2E2E; --paper-2: #2E2E2E;
-  --night: #0E0E0E; --wine: #2E2E2E; --fire: #BDBDBD; --amber: #F2F2F2; --cream: #EDEDED;
+  --paper: #141110; --ink: #F3EBDD; --red: #FF0000; --red-2: #FF5A4F; --red-3: #FF8A80;
+  --ink-2: #221C1A; --paper-2: #221C1A;
+  --night: #141110; --wine: #221C1A; --fire: #FF0000; --amber: #FF0000; --cream: #F3EBDD;
 }
 .ch-ink, .site-header.on-ink, .playerbar, .panel, .skip { background: var(--wine); color: var(--cream); }
 .ch-red, .site-header.on-red, .btn-red, .t-play, .shows .onair { color: var(--night); }
 .site-footer { background: var(--night); color: var(--cream); }
 .sleeve, .panel-hole { background: var(--night); }
 .play-big, .pb-play, .cell-send, .btn-red, .t-play, .days button[aria-pressed='true'] { background: var(--amber); color: var(--night); }
-.play-big:hover, .pb-play:hover, .cell-send:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
+.play-big:hover, .pb-play:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
+/* En "Pide tu canción" (fondo rojo) las celdas van en rojo claro y el envío en oscuro */
+.cell-send { background: var(--night); color: var(--cream); }
+.cell-send:hover { background: var(--wine); }
 .cell input, .cell input::placeholder { color: var(--night); }
 .cell input[aria-invalid='true'] { color: var(--cream); }
 /* Inicio sin la franja roja: todo el escenario en oscuro, la portada es lo único que brilla */
@@ -500,6 +503,6 @@ p { text-wrap: pretty; }
 .hero .eq-hero > span { background: var(--amber); }
 .live-dot { background: var(--amber); }
 /* Reflector: luz cálida desde abajo (como luces de piso), detrás del disco, que se apaga hacia los bordes */
-.hero { background: radial-gradient(ellipse 70% 85% at 50% 100%, #2E2E2E 0%, #1C1C1C 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
-/* En grises el logo crema no se ve sobre gris claro: la barra superior siempre oscura */
+.hero { background: radial-gradient(ellipse 70% 85% at 50% 100%, #5A0B06 0%, #2A0F0C 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
+/* La barra superior siempre oscura: el logo es de texto claro */
 .site-header.on-red { background: var(--night); color: var(--cream); }
