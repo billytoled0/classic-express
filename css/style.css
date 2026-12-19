@@ -490,7 +490,9 @@ p { text-wrap: pretty; }
 .ch-ink, .site-header.on-ink, .playerbar, .panel, .skip { background: var(--wine); color: var(--cream); }
 .ch-red, .site-header.on-red, .btn-red, .t-play, .shows .onair { color: var(--night); }
 .site-footer { background: var(--night); color: var(--cream); }
-.sleeve, .panel-hole { background: var(--night); }
+.panel-hole { background: var(--night); }
+/* Funda crema: sin portada, el logo rojo resalta sobre el fondo oscuro (con portada, la imagen la cubre entera) */
+.sleeve { background: var(--cream); }
 .play-big, .pb-play, .cell-send, .btn-red, .t-play, .days button[aria-pressed='true'] { background: var(--amber); color: var(--night); }
 .play-big:hover, .pb-play:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
 /* En "Pide tu canción" (fondo rojo) las celdas van en rojo claro y el envío en oscuro */
