@@ -478,3 +478,24 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition: none !important; }
   .live-dot.on::after, .skel, .strip-track { animation: none; }
 }
+
+/* ═════════ Paleta "escenario" (rama paleta-escenario): luces de concierto ═════════
+   Fondo #200100 · Paneles #841502 · Destacados #E43301 · Botones #FF9221 · Textos #F5D195
+   Contraste: crema sobre fondo 14:1; fondo sobre rojo fuego 4.7:1 y sobre naranja 8:1.
+   Crema sobre rojo fuego solo da 3:1, por eso las secciones rojas llevan texto oscuro. */
+:root {
+  --paper: #200100; --ink: #F5D195; --red: #E43301; --red-2: #FF9221; --red-3: #FFB766;
+  --ink-2: #841502; --paper-2: #841502;
+  --night: #200100; --wine: #841502; --fire: #E43301; --amber: #FF9221; --cream: #F5D195;
+}
+.ch-ink, .site-header.on-ink, .playerbar, .panel, .skip { background: var(--wine); color: var(--cream); }
+.ch-red, .site-header.on-red, .btn-red, .t-play, .shows .onair { color: var(--night); }
+.site-footer { background: var(--night); color: var(--cream); }
+.sleeve, .panel-hole { background: var(--night); }
+.play-big, .pb-play, .cell-send, .btn-red, .t-play, .days button[aria-pressed='true'] { background: var(--amber); color: var(--night); }
+.play-big:hover, .pb-play:hover, .cell-send:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
+.cell input, .cell input::placeholder { color: var(--night); }
+.cell input[aria-invalid='true'] { color: var(--cream); }
+/* El play y lo que suena quedan sobre el campo rojo: texto oscuro (crema ahí no llega a 4.5:1) */
+.hero-live { color: var(--night); }
+.hero .eq-hero > span { background: var(--night); }
