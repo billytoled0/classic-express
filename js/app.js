@@ -49,8 +49,8 @@ const hosts = CLASSIC_DATA.conductores ?? [];
 const shows = CLASSIC_DATA.programas ?? [];
 const liveDecade = computed(() => (p.playing || p.metaReady) ? decadeOf(p.year) : null);
 
-const waLink = (text = '') =>
-  `https://wa.me/${cfg.contact.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+const waLink = (text = '', number = cfg.contact.whatsapp[0].number) =>
+  `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 const form = reactive({ name: '', message: '', errors: {} });
 function sendForm() {
   const errors = {};

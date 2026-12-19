@@ -327,7 +327,7 @@
       <section class="ch ch-ink channels" aria-labelledby="ch-h">
         <h2 id="ch-h" class="sr-only">Otras formas de contacto</h2>
         <ul class="poster wrap">
-          <li data-reveal><a class="poster-word" :href="waLink()" target="_blank" rel="noopener">WhatsApp</a><span class="poster-fact">{{ cfg.contact.whatsappLabel }}</span></li>
+          <li v-for="w in cfg.contact.whatsapp" :key="w.number" data-reveal><a class="poster-word" :href="waLink('', w.number)" target="_blank" rel="noopener">WhatsApp</a><span class="poster-fact">{{ w.label }}</span></li>
           <li data-reveal><a class="poster-word" :href="'mailto:' + cfg.contact.email">Correo</a><span class="poster-fact">{{ cfg.contact.email }}</span></li>
           <li v-for="s in cfg.socials" :key="s.url" data-reveal><a class="poster-word" :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a><span class="poster-fact">Síguenos</span></li>
         </ul>
@@ -354,7 +354,7 @@
       </div>
       <div class="tile t-mail">
         <a class="t-mail-addr" :href="'mailto:' + cfg.contact.email">{{ cfg.contact.email }}</a>
-        <a :href="waLink()" target="_blank" rel="noopener">WhatsApp {{ cfg.contact.whatsappLabel }}</a>
+        <a v-for="w in cfg.contact.whatsapp" :key="w.number" :href="waLink('', w.number)" target="_blank" rel="noopener">WhatsApp {{ w.label }}</a>
       </div>
       <div class="tile t-word">
         <img src="assets/logos/classic-horizontal-texto-blanco.png" :alt="cfg.name + ': ' + cfg.slogan" width="819" height="222" loading="lazy" />
