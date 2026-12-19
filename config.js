@@ -20,8 +20,9 @@ const CLASSIC_CONFIG = {
   // null = la página /blog muestra "Pronto".
   blogUrl: null,
 
-  // Google Analytics 4: ID de medición ("G-XXXXXXXXXX"). null = sin estadísticas.
-  gaId: null,
+  // Estadísticas: ID de Google Analytics 4 ("G-XXXXXXXXXX") o de Tag Manager ("GTM-XXXXXXX").
+  // null = sin estadísticas. Con Tag Manager hay que configurar GA4 adentro (ver README).
+  gaId: 'GTM-WNNLGWGH',
 
   // El contador de oyentes aparece solo cuando hay MÁS de este número escuchando.
   minListeners: 10,

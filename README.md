@@ -141,7 +141,13 @@ El título, la descripción y las etiquetas Open Graph están escritas en el `<h
 
 ## Estadísticas (Google Analytics)
 
-Pega el ID de medición de GA4 en `config.js` → `gaId: 'G-XXXXXXXXXX'`. Con `null` no se carga nada, y tampoco al abrir el archivo con doble clic.
+En `config.js` → `gaId` va el ID de Google Analytics 4 (`G-…`) o el de Google Tag Manager (`GTM-…`, el que está puesto ahora). Con `null` no se carga nada, y tampoco al abrir el archivo con doble clic.
+
+Con **Tag Manager**, GA4 se configura adentro de Tag Manager (si no, no se registra nada):
+
+1. Etiqueta **Google tag** con el ID `G-…` de GA4. En "Configuración" agrega el parámetro `send_page_view` = `false`. Activador: **Initialization - All Pages**.
+2. Etiqueta **Evento de GA4**: ID `G-…`, nombre del evento `{{Event}}`. En "Parámetros del evento" agrega `page_location`, `page_title` y `cancion`, cada uno desde una variable de capa de datos con ese mismo nombre. Activador: **Evento personalizado** con nombre `page_view|escuchar|pedir_cancion|compartir` y "Usar coincidencia de expresiones regulares" marcado.
+3. **Enviar** (publicar) el contenedor.
 Además de las visitas a cada página (Inicio, Contacto, etc.), se registran tres eventos:
 
 - `escuchar`: alguien le dio play (una vez por visita), con la canción que sonaba.

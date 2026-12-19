@@ -30,20 +30,27 @@ const STRIP = [
   ['flying-v-hendrix', 'p'], ['tocadiscos-philips', 'q'], ['concierto-rock', 'l'],
 ].map(([name, shape]) => ({ src: `assets/archivo/${name}.webp`, shape }));
 
-// ── Google Analytics 4 (solo si config.js trae gaId y no se abre con doble clic) ──
-// Las páginas van por # (#/contacto), que GA no ve solo: cada cambio se manda a mano.
+// ── Estadísticas: Google Analytics 4 ("G-…") o Google Tag Manager ("GTM-…") ──
+// Solo si config.js trae gaId y la página no se abre con doble clic.
+// Las páginas van por # (#/contacto), que Google no ve solo: cada cambio se manda a mano.
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
 const gaOn = !!cfg.gaId && location.protocol.startsWith('http');
+const isGtm = gaOn && cfg.gaId.startsWith('GTM-');
 if (gaOn) {
   const s = document.createElement('script');
   s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${cfg.gaId}`;
+  s.src = isGtm ? `https://www.googletagmanager.com/gtm.js?id=${cfg.gaId}` : `https://www.googletagmanager.com/gtag/js?id=${cfg.gaId}`;
   document.head.appendChild(s);
-  gtag('js', new Date());
-  gtag('config', cfg.gaId, { send_page_view: false });
+  if (isGtm) dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  else { gtag('js', new Date()); gtag('config', cfg.gaId, { send_page_view: false }); }
 }
-const track = (name, params = {}) => { if (gaOn) gtag('event', name, params); };
+// Con Tag Manager los eventos van al dataLayer y Tag Manager los reenvía a GA4 (ver README).
+const track = (name, params = {}) => {
+  if (!gaOn) return;
+  if (isGtm) dataLayer.push({ event: name, ...params });
+  else gtag('event', name, params);
+};
 const trackPage = () => track('page_view', { page_location: location.href, page_title: document.title });
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
