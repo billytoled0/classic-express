@@ -30,6 +30,22 @@ const STRIP = [
   ['flying-v-hendrix', 'p'], ['tocadiscos-philips', 'q'], ['concierto-rock', 'l'],
 ].map(([name, shape]) => ({ src: `assets/archivo/${name}.webp`, shape }));
 
+// ── Google Analytics 4 (solo si config.js trae gaId y no se abre con doble clic) ──
+// Las páginas van por # (#/contacto), que GA no ve solo: cada cambio se manda a mano.
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+const gaOn = !!cfg.gaId && location.protocol.startsWith('http');
+if (gaOn) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${cfg.gaId}`;
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', cfg.gaId, { send_page_view: false });
+}
+const track = (name, params = {}) => { if (gaOn) gtag('event', name, params); };
+const trackPage = () => track('page_view', { page_location: location.href, page_title: document.title });
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const player = createPlayer(cfg);
 const p = player.state;
@@ -61,6 +77,7 @@ function sendForm() {
     document.getElementById(errors.name ? 'f-name' : 'f-song').focus();
     return;
   }
+  track('pedir_cancion');
   window.open(waLink(`Hola ${cfg.name}, soy ${form.name.trim()}. Quiero pedir: ${form.message.trim()}`), '_blank', 'noopener');
 }
 
@@ -96,6 +113,7 @@ const showListeners = computed(() => p.listeners > (cfg.minListeners ?? 0));
 async function share() {
   const url = document.querySelector('link[rel="canonical"]').href;
   const text = shareText(cfg.name, p.title, p.artist);
+  track('compartir', { cancion: p.title });
   const say = (m) => { shareMsg.value = m; setTimeout(() => { shareMsg.value = ''; }, 3000); };
   if (navigator.share) {
     try { await navigator.share({ title: cfg.name, text, url }); } catch {} // cancelar no es error
@@ -158,8 +176,13 @@ createApp({
       await nextTick();
       afterRender();
       focusMain(); // lectores de pantalla anuncian la nueva página
+      trackPage();
     });
     setTitle();
+    trackPage();
+    // Cuántos le dan play (una vez por visita) es la cifra que más importa a la radio
+    let played = false;
+    watch(() => p.playing, (on) => { if (on && !played) { played = true; track('escuchar', { cancion: p.title }); } });
     if (route.value === 'blog') loadBlog();
     nextTick(afterRender);
 

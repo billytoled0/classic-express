@@ -139,6 +139,15 @@ El título, la descripción y las etiquetas Open Graph están escritas en el `<h
 - **Datos para Google:** el bloque `application/ld+json` del `<head>` describe a CLASSIC como `RadioStation` (schema.org). Compruébalo en <https://search.google.com/test/rich-results> o <https://validator.schema.org>.
 - **Botón compartir** (barra del reproductor): en celular abre el menú de compartir del sistema con "Estoy escuchando … en CLASSIC" y el enlace. En computadoras sin ese menú copia el texto; si no puede, abre WhatsApp.
 
+## Estadísticas (Google Analytics)
+
+Pega el ID de medición de GA4 en `config.js` → `gaId: 'G-XXXXXXXXXX'`. Con `null` no se carga nada, y tampoco al abrir el archivo con doble clic.
+Además de las visitas a cada página (Inicio, Contacto, etc.), se registran tres eventos:
+
+- `escuchar`: alguien le dio play (una vez por visita), con la canción que sonaba.
+- `pedir_cancion`: alguien envió el formulario de "Pide tu canción".
+- `compartir`: alguien tocó el botón de compartir.
+
 ## App en el celular
 
 `manifest.webmanifest` y los íconos `assets/img/app-192.png` / `app-512.png` permiten instalar el sitio: en Android aparece "Instalar app" en el menú del navegador; en iPhone, Compartir → "Agregar a inicio". Los íconos salen del logo de 202 px ampliado; con un PNG de 1024 px o un SVG del logo quedan nítidos.
