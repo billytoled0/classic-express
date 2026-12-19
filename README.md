@@ -160,5 +160,5 @@ Se puede subir a cualquier hosting estático; no hay nada que compilar.
 - Media Session: controles, título y carátula en la pantalla de bloqueo.
 - Barra espaciadora: pausa o reanuda (no actúa si el foco está en un campo, botón o enlace).
 - El volumen se guarda en `localStorage`. En celular, el parlante abre un panel con el control deslizante. En iPhone solo hay silenciar, porque iOS no deja que una web cambie el volumen (se detecta solo).
-- Oyentes: la barra muestra "N personas escuchando", con el número que da Icecast (`listeners` en `status-json.xsl`) en cada consulta. Cuenta todas las conexiones al mount, incluida la tuya; con 0 no muestra nada.
+- Oyentes: la barra muestra "N personas escuchando", con el número que da Icecast (`listeners` en `status-json.xsl`) en cada consulta. Cuenta todas las conexiones al mount, incluida la tuya; solo aparece cuando hay más de `minListeners` (10, en `config.js`).
 - En celulares el ecualizador es simulado: en iOS, el audio que pasa por Web Audio se corta al bloquear la pantalla.

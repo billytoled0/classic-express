@@ -226,7 +226,7 @@
               <div class="eq eq-hero" :class="eqClass" aria-hidden="true">
                 <span v-for="(b, i) in bars24" :key="i" :style="b"></span>
               </div>
-              <p>{{ p.playing ? 'Sonando en vivo' : p.loading ? 'Conectando…' : 'Toca play para escuchar' }}<span class="np-count" v-if="p.listeners > 0"> · {{ p.listeners }} escuchando</span></p>
+              <p>{{ p.playing ? 'Sonando en vivo' : p.loading ? 'Conectando…' : 'Toca play para escuchar' }}<span class="np-count" v-if="showListeners"> · {{ p.listeners }} escuchando</span></p>
             </div>
           </div>
         </div>
@@ -390,7 +390,7 @@
       </button>
 
       <div class="pb-meta">
-        <p class="live-badge" :class="{ 'has-count': p.listeners > 0 }"><span class="live-dot" :class="{ on: p.playing }"></span><span class="live-word">En vivo</span><span class="live-count" v-if="p.listeners > 0"><span class="lc-long">· {{ listenersText }}</span><span class="lc-short">{{ p.listeners }} escuchando</span></span></p>
+        <p class="live-badge" :class="{ 'has-count': showListeners }"><span class="live-dot" :class="{ on: p.playing }"></span><span class="live-word">En vivo</span><span class="live-count" v-if="showListeners"><span class="lc-long">· {{ listenersText }}</span><span class="lc-short">{{ p.listeners }} escuchando</span></span></p>
         <p class="pb-title" v-if="p.metaReady">{{ p.title }}<span class="pb-artist" v-if="p.artist"> · {{ p.artist }}</span></p>
         <span class="skel" v-else style="width: 60%"></span>
       </div>

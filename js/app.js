@@ -91,6 +91,8 @@ const postDate = (iso) => new Intl.DateTimeFormat('es-PE', {
 // si tampoco se puede, se abre WhatsApp con el texto listo.
 const shareMsg = ref('');
 const listenersText = computed(() => listenersLabel(p.listeners));
+// Pocos oyentes no se muestran: un "2 escuchando" resta más de lo que suma.
+const showListeners = computed(() => p.listeners > (cfg.minListeners ?? 0));
 async function share() {
   const url = document.querySelector('link[rel="canonical"]').href;
   const text = shareText(cfg.name, p.title, p.artist);
@@ -221,7 +223,7 @@ createApp({
       NAV, DAYS, DAY_LABELS, route, headerTone, focusMain,
       now, day, dayShows, hasShows, tzLabel, clock, onAir,
       volPanel, volOpen,
-      share, shareMsg, listenersText,
+      share, shareMsg, listenersText, showListeners,
       blog, postDate,
       eqClass, bars24: makeBars(24),
       year: new Date().getFullYear(),

@@ -20,6 +20,9 @@ const CLASSIC_CONFIG = {
   // null = la página /blog muestra "Pronto".
   blogUrl: null,
 
+  // El contador de oyentes aparece solo cuando hay MÁS de este número escuchando.
+  minListeners: 10,
+
   // Zona horaria de la emisora: define qué programa está "Al aire".
   timezone: 'America/Lima',
 
