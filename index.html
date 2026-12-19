@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>CLASSIC Forever | Radio de rock clásico en vivo, Perú</title>
   <meta name="description" content="CLASSIC Forever, radio online de rock clásico desde Perú. Los clásicos de los 60 a los 90 en vivo las 24 horas: dale play y escucha desde tu celular o computadora." />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#141110" />
 
   <!-- Open Graph (WhatsApp, Facebook). og:url y og:image deben ser URLs absolutas -->
   <meta property="og:type" content="website" />
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="canonical" href="https://classicforever.pe/" />
-  <link rel="icon" href="assets/img/icon.png" type="image/png" />
+  <link rel="icon" href="assets/img/favicon26.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/img/app-192.png" />
   <!-- Instalable como app en el celular (Android: "Instalar app"; iPhone: Compartir → "Agregar a inicio") -->
   <link rel="manifest" href="manifest.webmanifest" />
@@ -176,7 +176,7 @@
   <header class="site-header" :class="'on-' + headerTone">
     <div class="wrap header-inner">
       <a href="#/" class="brand" :aria-label="cfg.name + ', inicio'">
-        <img :src="headerTone === 'ink' ? cfg.logos.header : 'assets/img/logo-negro.webp'" alt="" width="819" height="222" />
+        <img :src="cfg.logos.header" alt="" width="819" height="222" />
       </a>
       <nav aria-label="Principal">
         <ul class="nav">
@@ -232,7 +232,7 @@
         </div>
       </section>
 
-      <!-- Qué es CLASSIC -->
+      <!-- Qué es CLASSIC (oculta por ahora)
       <section class="ch ch-ink intro">
         <div class="wrap intro-grid">
           <div class="intro-text">
@@ -244,10 +244,10 @@
                    muted loop playsinline autoplay preload="metadata" width="640" height="480" aria-hidden="true"></video>
           </figure>
         </div>
-      </section>
+      </section> -->
 
       <decade-list></decade-list>
-      <print-wall></print-wall>
+      <!-- Así sonaba (oculta por ahora en el inicio): <print-wall></print-wall> -->
       <voices-panel></voices-panel>
       <song-request level="h2"></song-request>
     </template>
@@ -357,7 +357,7 @@
         <a v-for="w in cfg.contact.whatsapp" :key="w.number" :href="waLink('', w.number)" target="_blank" rel="noopener">WhatsApp {{ w.label }}</a>
       </div>
       <div class="tile t-word">
-        <img src="assets/img/logo-negro-lema.webp" :alt="cfg.name + ': ' + cfg.slogan" width="819" height="222" loading="lazy" />
+        <img src="assets/logos/classic-horizontal-texto-blanco.png" :alt="cfg.name + ': ' + cfg.slogan" width="819" height="222" loading="lazy" />
       </div>
       <button class="tile t-play" type="button" @click="player.toggle()">
         <span class="t-lead">{{ p.playing ? 'Pausar la radio' : 'Escuchar en vivo' }}</span>

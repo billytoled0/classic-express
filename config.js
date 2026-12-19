@@ -34,7 +34,7 @@ const CLASSIC_CONFIG = {
 
   // Carátula para la pantalla de bloqueo cuando la canción no tiene portada.
   artwork: [
-    { src: 'assets/logos/icono-circular-rojo-cromado.png', sizes: '195x195', type: 'image/png' },
+    { src: 'assets/img/app-512.png', sizes: '512x512', type: 'image/png' },
   ],
 
   contact: {

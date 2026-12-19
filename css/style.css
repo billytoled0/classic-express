@@ -116,7 +116,7 @@ p { text-wrap: pretty; }
   position: absolute; left: 0; top: 0; z-index: 1; width: var(--sleeve); height: var(--sleeve);
   display: grid; place-items: center; background: var(--ink); overflow: hidden;
 }
-.sleeve img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.sleeve img { width: 100%; height: 100%; object-fit: cover; }
 .sleeve img.sleeve-logo { width: 46%; height: auto; filter: none; }
 .record-disc {
   position: absolute; top: 3%; left: calc(var(--sleeve) * 0.18); width: calc(var(--sleeve) * 0.94);
@@ -478,3 +478,33 @@ p { text-wrap: pretty; }
   *, *::before, *::after { transition: none !important; }
   .live-dot.on::after, .skel, .strip-track { animation: none; }
 }
+
+/* ═════════ Propuesta: negro cálido + rojo del logo + crema ═════════
+   Fondo #141110 · Paneles #221C1A · Destacados #FF0000 · Botones #FF0000 · Textos #F3EBDD
+   Contraste: crema sobre fondo 15:1; fondo sobre rojo 4.7:1 (botones y secciones rojas con texto oscuro). */
+:root {
+  --paper: #141110; --ink: #F3EBDD; --red: #FF0000; --red-2: #FF5A4F; --red-3: #FF8A80;
+  --ink-2: #221C1A; --paper-2: #221C1A;
+  --night: #141110; --wine: #221C1A; --fire: #FF0000; --amber: #FF0000; --cream: #F3EBDD;
+}
+.ch-ink, .site-header.on-ink, .playerbar, .panel, .skip { background: var(--wine); color: var(--cream); }
+.ch-red, .site-header.on-red, .btn-red, .t-play, .shows .onair { color: var(--night); }
+.site-footer { background: var(--night); color: var(--cream); }
+.panel-hole { background: var(--night); }
+/* Funda roja: sin portada, resalta sobre el fondo oscuro y la C blanca queda como sello (con portada, la imagen la cubre entera) */
+.sleeve { background: var(--red); }
+.play-big, .pb-play, .cell-send, .btn-red, .t-play, .days button[aria-pressed='true'] { background: var(--amber); color: var(--night); }
+.play-big:hover, .pb-play:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
+/* En "Pide tu canción" (fondo rojo) las celdas van en rojo claro y el envío en oscuro */
+.cell-send { background: var(--night); color: var(--cream); }
+.cell-send:hover { background: var(--wine); }
+.cell input, .cell input::placeholder { color: var(--night); }
+.cell input[aria-invalid='true'] { color: var(--cream); }
+/* Inicio sin la franja roja: todo el escenario en oscuro, la portada es lo único que brilla */
+.record::before { display: none; }
+.hero .eq-hero > span { background: var(--amber); }
+.live-dot { background: var(--amber); }
+/* Reflector: luz cálida desde abajo (como luces de piso), detrás del disco, que se apaga hacia los bordes */
+.hero { background: radial-gradient(ellipse 70% 85% at 50% 100%, #5A0B06 0%, #2A0F0C 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
+/* La barra superior siempre oscura: el logo es de texto claro */
+.site-header.on-red { background: var(--night); color: var(--cream); }
