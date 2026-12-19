@@ -479,14 +479,13 @@ p { text-wrap: pretty; }
   .live-dot.on::after, .skel, .strip-track { animation: none; }
 }
 
-/* ═════════ Paleta "escenario" (rama paleta-escenario): luces de concierto ═════════
-   Fondo #200100 · Paneles #841502 · Destacados #E43301 · Botones #FF9221 · Textos #F5D195
-   Contraste: crema sobre fondo 14:1; fondo sobre rojo fuego 4.7:1 y sobre naranja 8:1.
-   Crema sobre rojo fuego solo da 3:1, por eso las secciones rojas llevan texto oscuro. */
+/* ═════════ Paleta en grises (rama paleta-grises): la de escenario pasada a blanco y negro ═════════
+   Fondo #0E0E0E · Paneles #2E2E2E · Destacados #BDBDBD · Botones #F2F2F2 · Textos #EDEDED
+   Contraste: texto claro sobre fondo 16:1; fondo sobre gris claro 10:1 y sobre botones 17:1. */
 :root {
-  --paper: #200100; --ink: #F5D195; --red: #E43301; --red-2: #FF9221; --red-3: #FFB766;
-  --ink-2: #841502; --paper-2: #841502;
-  --night: #200100; --wine: #841502; --fire: #E43301; --amber: #FF9221; --cream: #F5D195;
+  --paper: #0E0E0E; --ink: #EDEDED; --red: #BDBDBD; --red-2: #F2F2F2; --red-3: #FFFFFF;
+  --ink-2: #2E2E2E; --paper-2: #2E2E2E;
+  --night: #0E0E0E; --wine: #2E2E2E; --fire: #BDBDBD; --amber: #F2F2F2; --cream: #EDEDED;
 }
 .ch-ink, .site-header.on-ink, .playerbar, .panel, .skip { background: var(--wine); color: var(--cream); }
 .ch-red, .site-header.on-red, .btn-red, .t-play, .shows .onair { color: var(--night); }
@@ -501,4 +500,6 @@ p { text-wrap: pretty; }
 .hero .eq-hero > span { background: var(--amber); }
 .live-dot { background: var(--amber); }
 /* Reflector: luz cálida desde abajo (como luces de piso), detrás del disco, que se apaga hacia los bordes */
-.hero { background: radial-gradient(ellipse 70% 85% at 50% 100%, #841502 0%, #4A0A01 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
+.hero { background: radial-gradient(ellipse 70% 85% at 50% 100%, #2E2E2E 0%, #1C1C1C 45%, var(--night) 100%); } /* taste-skill-ignore: pedido del cliente */
+/* En grises el logo crema no se ve sobre gris claro: la barra superior siempre oscura */
+.site-header.on-red { background: var(--night); color: var(--cream); }
