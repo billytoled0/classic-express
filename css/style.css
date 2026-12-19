@@ -496,6 +496,7 @@ p { text-wrap: pretty; }
 .play-big:hover, .pb-play:hover, .cell-send:hover, .btn-red:hover, .t-play:hover { background: var(--red-3); }
 .cell input, .cell input::placeholder { color: var(--night); }
 .cell input[aria-invalid='true'] { color: var(--cream); }
-/* El play y lo que suena quedan sobre el campo rojo: texto oscuro (crema ahí no llega a 4.5:1) */
-.hero-live { color: var(--night); }
-.hero .eq-hero > span { background: var(--night); }
+/* Inicio sin la franja roja: todo el escenario en oscuro, la portada es lo único que brilla */
+.record::before { display: none; }
+.hero .eq-hero > span { background: var(--amber); }
+.live-dot { background: var(--amber); }
