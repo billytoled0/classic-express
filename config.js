@@ -38,8 +38,12 @@ const CLASSIC_CONFIG = {
   ],
 
   contact: {
-    whatsapp: '51972797936',          // solo dígitos, con código de país
-    whatsappLabel: '+51 972 797 936', // como se muestra en pantalla
+    // number: solo dígitos, con código de país. label: como se muestra en pantalla.
+    // El primero recibe los pedidos de canciones del formulario.
+    whatsapp: [
+      { number: '51972797936', label: '+51 972 797 936' },
+      { number: '51954799710', label: '+51 954 799 710' },
+    ],
     email: 'contacto@classicforever.com', // PENDIENTE confirmar
     city: 'Perú',                     // PENDIENTE
   },
